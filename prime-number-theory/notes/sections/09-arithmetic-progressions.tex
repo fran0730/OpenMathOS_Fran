@@ -92,6 +92,29 @@ $\sum_{n\le x}f(n)\sum_\chi\bar\chi(a)\chi(n)$, and the inner sum is
 $\varphi(q)$ or $0$ by Proposition~\ref{prop:orthogonality}(2).
 \end{proof}
 
+\begin{example}[Characters modulo $5$]\label{ex:chars-mod-5}
+$(\Z/5\Z)^\times=\langle 2\rangle$ is cyclic of order $4$, so there are
+$\varphi(5)=4$ characters, determined by the value $\chi(2)\in
+\{1,i,-1,-i\}$:
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+  \toprule
+  & $n\equiv1$ & $n\equiv2$ & $n\equiv3$ & $n\equiv4$\\
+  \midrule
+  $\chi_0$ & $1$ & $1$  & $1$  & $1$\\
+  $\chi_1$ & $1$ & $i$  & $-i$ & $-1$\\
+  $\chi_2$ & $1$ & $-1$ & $-1$ & $1$\\
+  $\chi_3$ & $1$ & $-i$ & $i$  & $-1$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+(the row $\chi_k$ has $\chi_k(2)=i^k$).  Here $\chi_2$ is the real
+quadratic character modulo $5$, while $\chi_1$ and $\chi_3=\bar\chi_1$
+take complex values.  Orthogonality can be checked on the table:
+$\sum_{a=1}^4\chi_1(a)\bar\chi_2(a)=1-i+i-1=0$ and
+$\sum_{a=1}^4|\chi_1(a)|^2=4=\varphi(5)$.
+\end{example}
+
 \subsection{Dirichlet \texorpdfstring{$L$}{L}-functions}
 
 \begin{definition}\label{def:L-function}
@@ -292,14 +315,39 @@ Theorem~\ref{thm:pnt}: the integers coprime to $q$ remove only the
 prime powers $p^k\le x$ with $p\mid q$, and there are $O(\log x)$ of
 them.)
 
-\emph{Non-principal characters.}  Let $\chi\ne\chi_0$.  By
-Corollary~\ref{cor:L-log-deriv},
+Let us write out the repetition.  Put $g_0(t)=\psi(e^t,\chi_0)e^{-t}-1$.
+Since $0\le\psi(x,\chi_0)\le\psi(x)\le(\log4+4)x$ by
+Corollary~\ref{cor:psi-bounds}, $g_0$ is bounded; its Laplace
+transform is, for $\operatorname{Re}z>0$,
 \[
-  -\frac{L'(s,\chi)}{L(s,\chi)}=\sum_{n\ge1}\frac{\Lambda(n)\chi(n)}{n^s}
-  \qquad(\operatorname{Re}s>1)
+  \int_0^\infty g_0(t)e^{-zt}\,\dd t
+  =-\frac{L'(z+1,\chi_0)}{(z+1)\,L(z+1,\chi_0)}-\frac1z
+  =-\frac1{z+1}+\frac{h_0(z+1)}{z+1},
 \]
-extends holomorphically to a neighbourhood of
-$\{\operatorname{Re}s\ge1\}$.  Moreover
+holomorphic near $\{\operatorname{Re}z\ge0\}$ (the two poles at $z=0$
+cancel); Newman's theorem (Theorem~\ref{thm:newman}) gives the
+convergence of $\int_0^\infty g_0$, and the Tauberian argument of
+Step~5 of the proof of Theorem~\ref{thm:pnt} applies verbatim because
+$\psi(\cdot,\chi_0)$ is non-decreasing ($\Lambda\chi_0\ge0$).  This
+is (9.3).
+
+\emph{Non-principal characters.}  Let $\chi\ne\chi_0$.  By
+Corollary~\ref{cor:L-log-deriv}, $s\mapsto-L'(s,\chi)/L(s,\chi)$ is
+holomorphic on a neighbourhood of $\{\operatorname{Re}s\ge1\}$.  For
+$\operatorname{Re}s>1$ the Euler product (Proposition~\ref{prop:euler-L})
+gives, exactly as in Theorem~\ref{thm:log-derivative},
+\[
+  \log L(s,\chi)=-\sum_{p\nmid q}\log\bigl(1-\chi(p)p^{-s}\bigr)
+  =\sum_{p\nmid q}\sum_{k\ge1}\frac{\chi(p)^k}{k\,p^{ks}},
+\]
+and differentiating term by term, using $\chi(p)^k=\chi(p^k)$,
+\[
+  -\frac{L'(s,\chi)}{L(s,\chi)}
+  =\sum_{p\nmid q}\sum_{k\ge1}\frac{(\log p)\,\chi(p^k)}{p^{ks}}
+  =\sum_{n\ge1}\frac{\Lambda(n)\chi(n)}{n^s}
+  \qquad(\operatorname{Re}s>1).\]
+So the function on the left extends holomorphically to a
+neighbourhood of $\{\operatorname{Re}s\ge1\}$.  Moreover
 \[
   \sum_{n\ge1}\frac{\Lambda(n)\chi(n)}{n^s}
   =s\int_1^\infty\psi(x,\chi)\,x^{-s-1}\,\dd x
@@ -322,14 +370,18 @@ $\int_0^\infty g$, i.e.\ of
   =\sum_{n\ge1}\frac{\Lambda(n)\chi(n)}{n},
 \]
 the identity holding by the computation of Theorem~\ref{thm:mellin}
-at $s=2$ written as a Stieltjes sum.  By Abel summation
-(Proposition~\ref{prop:abel}) the convergence of
-$\sum_n\Lambda(n)\chi(n)/n$ implies
+at $s=2$ written as a Stieltjes sum.  Put
+$A(x)=\sum_{n\le x}\Lambda(n)\chi(n)/n$; we have just seen that
+$A(x)\to L:=\int_1^\infty\psi(x,\chi)x^{-2}\dd x$ as $x\to\infty$.  By
+Abel summation (Proposition~\ref{prop:abel}) with
+$a_n=\Lambda(n)\chi(n)/n$ and $f(t)=t$,
 \[
-  \psi(x,\chi)=\sum_{n\le x}\frac{\Lambda(n)\chi(n)}{n}\cdot n
-  =o(x)\qquad(x\to\infty).
+  \psi(x,\chi)=\sum_{n\le x}a_n\cdot n
+  =A(x)\,x-\int_1^xA(t)\,\dd t
+  =Lx-L(x-1)+o(x)=o(x)\qquad(x\to\infty),
   \tag{9.4}
 \]
+since $A(x)=L+o(1)$ makes $\int_1^xA(t)\dd t=L(x-1)+o(x)$.
 
 \emph{Conclusion.}  Inserting (9.3) and (9.4) into (9.2), and using
 $\chi_0(a)=1$ (as $\gcd(a,q)=1$) and $\sum_{\chi\ne\chi_0}

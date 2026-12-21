@@ -106,18 +106,29 @@ so the contribution of the arc to (5.1) is at most
 $\frac1{2\pi}\cdot\pi R\cdot\frac{2B}{R^2}=\frac BR\to0$ as
 $R\to\infty$.
 
-\emph{Step 3 (the segment).}  Fix $R$ and let $T\to\infty$.  On the
-segment $C_R^-$ (where $\operatorname{Re}z=0$) we have, by
+\emph{Step 3 (the segment).}  Fix $R$ and let $T\to\infty$.  Parametrise
+$C_R^-$ by $z=i\tau$, $\tau\in[-R,R]$, so that
+$\dd z=i\,\dd\tau$, and note that for $\tau\ne0$
+\[
+  \frac1{i\tau}+\frac{i\tau}{R^2}
+  =i\Bigl(\frac{\tau}{R^2}-\frac1\tau\Bigr)
+  =-i\,\frac{R^2-\tau^2}{\tau R^2},
+\]
+which vanishes at $\tau=\pm R$ and is $O(1/|\tau|)$ near $\tau=0$; in
+particular it is integrable: $\int_{-R}^R|\tau|^{-1}\dd\tau<\infty$.
+On the segment (where $\operatorname{Re}z=0$) we have, by
 Lemma~\ref{lem:abel-landau} applied at each $z=i\tau$ with
 $0<|\tau|\le R$,
 \[
   G_T(z)\ \longrightarrow\ F(z)\qquad(T\to\infty),
 \]
 and the integrand is bounded uniformly in $T$ by an integrable
-function of $\tau$ (use $|G_T(i\tau)|\le B\,T$ on the compact set of
-$\tau$'s off a neighbourhood of $0$, and the decay of
-$1/z+z/R^2$ near $z=0$).  By dominated convergence the contribution of
-$C_R^-$ to (5.1) tends to $0$ as $T\to\infty$ for each fixed $R$.
+function of $\tau$: on the compact set of $\tau$'s off a neighbourhood
+of $0$ one uses $|G_T(i\tau)|\le B\,T$ with $B=\sup|g|$, and near
+$z=0$ the decay of $1/z+z/R^2$ (which is $O(1/|\tau|)$) against the
+bound $|G_T(i\tau)-F(i\tau)|\le2B\,T$.  By dominated convergence the
+contribution of $C_R^-$ to (5.1) therefore tends to $0$ as
+$T\to\infty$, for each fixed $R$.
 
 \emph{Conclusion.}  Letting first $T\to\infty$ and then $R\to\infty$ in
 (5.1) gives $G_T(0)\to F(0)$, i.e.\ $\int_0^Tg\to F(0)$.

@@ -94,6 +94,30 @@ $n^{1/k}\le\sqrt n$ for $k\ge2$.  As $\psi(n)\ge\theta(n)$, this
 gives the stated bound.
 \end{proof}
 
+\begin{lemma}\label{lem:integral-log2}
+For $x\ge4$,
+\[
+  \int_2^x\frac{\dd t}{(\log t)^2}
+  \;=\;\frac{x}{(\log x)^2}+O\Bigl(\frac{x}{(\log x)^3}\Bigr)
+  \;=\;O\Bigl(\frac{x}{(\log x)^2}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\frac{\dd}{\dd t}\bigl(t/(\log t)^2\bigr)
+=1/(\log t)^2-2/(\log t)^3$, integration by parts gives
+\[
+  \int_2^x\frac{\dd t}{(\log t)^2}
+  =\frac{x}{(\log x)^2}-\frac{2}{(\log2)^2}
+   +2\int_2^x\frac{\dd t}{(\log t)^3}.
+\]
+Split the last integral at $\sqrt x$:
+$\int_2^{\sqrt x}\dd t/(\log t)^3\le\sqrt x$ and
+$\int_{\sqrt x}^x\dd t/(\log t)^3\le x/(\log\sqrt x)^3
+=8x/(\log x)^3$.  Hence the last integral is
+$O(x/(\log x)^3)$, and the claim follows.
+\end{proof}
+
 \begin{theorem}[Chebyshev's upper bound]\label{thm:chebyshev-upper}
 For every integer $n\ge1$,
 \[
@@ -180,20 +204,49 @@ lower bound drop the integral (its integrand is $\ge0$):
 $\pi(x)\ge\theta(x)/\log x$, and use
 Theorem~\ref{thm:chebyshev-lower}.
 
-For the upper bound, $\theta(t)\le t\log4$ gives
+For the upper bound, $\theta(t)\le t\log4$
+(Theorem~\ref{thm:chebyshev-upper}) and Lemma~\ref{lem:integral-log2}
+give
 \[
-  \pi(x)\le\frac{x\log4}{\log x}+\log4\int_2^x\frac{\dd t}{\log^2t}
-  \le\frac{x\log4}{\log x}+\frac{\log4\cdot x}{\log^2(x/2)}
-  \le\frac{(\log4)\,x}{\log(x/2)}+\sqrt x
+  \pi(x)\le\frac{x\log4}{\log x}
+  +\log4\int_2^x\frac{\dd t}{(\log t)^2}
+  =\frac{x\log4}{\log x}+\frac{x\log4}{(\log x)^2}
+   +O\Bigl(\frac{x}{(\log x)^3}\Bigr).
 \]
-for $x$ large, where we used
-$\int_2^x\dd t/\log^2t\le x/\log^2(x/2)$ (the integrand is decreasing
-and $\le1/\log^2(x/2)$ on $[x/2,x]$... more simply
-$\int_2^x\dd t/\log^2 t=O(x/\log^2x)$ by the substitution $t=xu$).
-Finally for any $\varepsilon>0$ and $x$ large,
+Since
+$\frac1{\log(x/2)}=\frac1{\log x}
+\bigl(1+\frac{\log2}{\log x}+O((\log x)^{-2})\bigr)$
+and $\log2<1$, the right-hand side is
+$\le\frac{(\log4)\,x}{\log(x/2)}+\sqrt x$ for $x$ large.  Finally for
+any $\varepsilon>0$ and $x$ large,
 $\log(x/2)\ge\frac{\log x}{1+\varepsilon}$, so
 $\pi(x)\le(\log4)(1+\varepsilon+o(1))x/\log x$.
 \end{proof}
+
+\begin{remark}[The bounds at work]\label{rem:numerics}
+The bounds of Corollary~\ref{cor:pi-bounds} are crude (the constants
+$\log4$ and $\log2$ are far from $1$), but they already show that
+$\pi(x)$ and $x/\log x$ have the same order of magnitude and that
+their ratio is bounded.  Numerically:
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+  \toprule
+  $x$ & $\pi(x)$ & $x/\log x$ & $\pi(x)\log x/x$\\
+  \midrule
+  $10^3$ & $168$   & $144.8$     & $1.160$\\
+  $10^4$ & $1229$  & $1085.7$    & $1.132$\\
+  $10^5$ & $9592$  & $8685.9$    & $1.104$\\
+  $10^6$ & $78498$ & $72382.4$   & $1.084$\\
+  $10^7$ & $664579$& $620420.7$  & $1.071$\\
+  $10^8$ & $5761455$& $5428681.0$& $1.061$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+The ratio decreases slowly towards $1$, which is the content of
+Theorem~\ref{thm:pnt}.  Note that at $x=10^8$ the Chebyshev bound
+$\pi(x)\le(\log4)x/\log x$ is a factor $1.386$ above the truth, and
+the lower bound is a factor $0.693$ below it.
+\end{remark}
 
 \begin{corollary}[Euclid]\label{cor:euclid}
 There are infinitely many primes: $\pi(x)\to\infty$ as $x\to\infty$.

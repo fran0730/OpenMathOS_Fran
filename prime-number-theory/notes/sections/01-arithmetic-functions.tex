@@ -38,6 +38,30 @@ $(f*\varepsilon)(n)=\sum_{d\mid n}f(d)\varepsilon(n/d)=f(n)$, since
 $\varepsilon(n/d)$ vanishes unless $d=n$.
 \end{proof}
 
+\begin{remark}[Why this product]\label{rem:dirichlet-series}
+Let $f,g$ be arithmetic functions and let $s\in\C$ be such that both
+Dirichlet series $\sum_m f(m)m^{-s}$ and $\sum_n g(n)n^{-s}$ converge
+absolutely.  Then the product converges absolutely and
+\[
+  \Bigl(\sum_{m\ge1}\frac{f(m)}{m^s}\Bigr)
+  \Bigl(\sum_{n\ge1}\frac{g(n)}{n^s}\Bigr)
+  =\sum_{N\ge1}\frac{(f*g)(N)}{N^s} :
+\]
+collecting the terms with $mn=N$ gives the coefficient
+$\sum_{d\mid N}f(d)\,g(N/d)=(f*g)(N)$.  So the Dirichlet convolution is
+exactly the multiplication of Dirichlet series; identities such as
+$\mu*1=\varepsilon$ or $\Lambda*1=\log$ translate into identities
+between the associated series, which is how they will be used below.
+\end{remark}
+
+\begin{example}\label{ex:lambda-mu}
+For $n=12$ the divisors are $1,2,3,4,6,12$, with
+$\mu=1,-1,-1,0,1,0$ (sum $0$) and
+$\Lambda=0,\log2,\log3,\log2,0,0$ (sum $2\log2+\log3=\log12$);
+compare $\sum_{d\mid 12}\mu(d)=[12=1]=0$ and
+$\sum_{d\mid12}\Lambda(d)=\log12$.
+\end{example}
+
 \begin{definition}[Multiplicative functions]\label{def:multiplicative}
 An arithmetic function $f$ is \emph{multiplicative} if $f(1)=1$ and
 $f(mn)=f(m)f(n)$ whenever $\gcd(m,n)=1$; it is \emph{completely

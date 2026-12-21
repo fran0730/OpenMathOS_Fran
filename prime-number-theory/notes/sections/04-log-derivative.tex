@@ -69,6 +69,15 @@ for $\operatorname{Re}s>1$, so the corollary is
 Theorem~\ref{thm:mellin} minus $s/(s-1)$.
 \end{proof}
 
+\begin{example}\label{ex:mellin-s2}
+At $s=2$, Theorem~\ref{thm:mellin} reads
+$\int_1^\infty\psi(x)\,x^{-3}\,\dd x=\frac12\sum_{n\ge1}\Lambda(n)n^{-2}$;
+the integrand is positive, the integral finite, and the identity is
+obtained by summing the integrals
+$\int_n^{n+1}x^{-3}\dd x$ over the steps of the step function
+$\psi$.
+\end{example}
+
 \begin{remark}\label{rem:why-psi}
 Corollary~\ref{cor:mellin-psi-minus-x} is the precise statement that the
 Chebyshev function $\psi$ is the ``Dirichlet series coefficient

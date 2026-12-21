@@ -159,6 +159,18 @@ $\zeta(s)=\frac{1+(s-1)H(s)}{s-1}$ with $H$ holomorphic; then
 so $-\zeta'/\zeta(s)=\frac1{s-1}+h(s)$ with $h$ holomorphic near $1$.
 \end{proof}
 
+\begin{remark}[The functional equation]\label{rem:functional-equation}
+The completion $\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\,\zeta(s)$ satisfies
+$\Lambda(s)=\Lambda(1-s)$; this is the functional equation.  It shows
+that $\zeta$ is determined on $\operatorname{Re}s\ge\frac12$ by its
+values on $\operatorname{Re}s\le\frac12$, and that the only
+obstructions to a zero-free function are the trivial zeros
+$s=-2,-4,\dots$ and the nontrivial zeros, which lie in the critical
+strip $0<\operatorname{Re}s<1$.  Theorem~\ref{thm:nonvanishing} says
+that no nontrivial zero has $\operatorname{Re}s=1$; the Riemann
+hypothesis asserts that none has $\operatorname{Re}s>\frac12$ either.
+\end{remark}
+
 Lean: \texttt{PNT/Zeta.lean}.  The Dirichlet series representation is
 \leanref{PNTNotes.S3.zeta_eq_tsum}, the pole with residue one is
 \leanref{PNTNotes.S3.residue_one}, the Euler product is the general

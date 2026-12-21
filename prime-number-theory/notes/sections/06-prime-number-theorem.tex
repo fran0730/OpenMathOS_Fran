@@ -40,16 +40,33 @@ $\int_2^x\frac{\theta(t)}{t(\log t)^2}\dd t
 =O(x/\log^2x)$ (since $\theta(t)\le Ct$), so the second term is
 $O(1/\log x)\to0$.
 
-$\pi(x)\sim x/\log x\Rightarrow\psi(x)\sim x$: by
-Corollary~\ref{cor:theta-pi} and $\theta(x)\ge\pi(x)\log x\cdot$... we
-use the first identity: $\theta(x)=\pi(x)\log x-\int_2^x\pi(t)\dd t/t$,
-so
-$\frac{\theta(x)}{x}=\frac{\pi(x)\log x}{x}
--\frac1x\int_2^x\frac{\pi(t)}{t}\dd t$.
-If $\pi(t)\sim t/\log t$ then the integral is
-$\int_2^x\frac{\dd t}{\log t}(1+o(1))\sim x/\log x$, so
-$\theta(x)/x\to1$, and then
-$\psi(x)/x=\theta(x)/x+\sum_{k\ge2}\theta(x^{1/k})/x\to1$.
+$\pi(x)\sim x/\log x\Rightarrow\theta(x)\sim x$: by the first
+identity of Corollary~\ref{cor:theta-pi},
+$\theta(x)=\pi(x)\log x-\int_2^x\pi(t)\,\dd t/t$, so
+\[
+  \frac{\theta(x)}{x}=\frac{\pi(x)\log x}{x}
+  -\frac1x\int_2^x\frac{\pi(t)}{t}\,\dd t .
+\]
+The first term tends to $1$.  For the second, let $\varepsilon>0$ and
+choose $X$ with $\bigl|\pi(t)-t/\log t\bigr|\le\varepsilon\,t/\log t$
+for $t\ge X$.  Then
+\[
+  \int_2^x\frac{\pi(t)}{t}\,\dd t
+  =\int_2^x\frac{\dd t}{\log t}
+   +O\Bigl(\varepsilon\int_X^x\frac{\dd t}{\log t}\Bigr)+O(1),
+\]
+and by integration by parts and Lemma~\ref{lem:integral-log2},
+\[
+  \int_2^x\frac{\dd t}{\log t}
+  =\frac{x}{\log x}-\frac{2}{\log2}
+   +\int_2^x\frac{\dd t}{(\log t)^2}
+  =\frac{x}{\log x}+O\Bigl(\frac{x}{(\log x)^2}\Bigr).
+\]
+Hence $\int_2^x\pi(t)\dd t/t=O(x/\log x)$ and the second term of
+$\theta(x)/x$ is $O(1/\log x)\to0$; so $\theta(x)/x\to1$.  Finally
+$\psi(x)=\theta(x)+\sum_{k\ge2}\theta(x^{1/k})$ and
+$\sum_{k\ge2}\theta(x^{1/k})=O(\sqrt x\log^2x)$
+(Corollary~\ref{cor:psi-bounds}), so $\psi(x)/x\to1$.
 
 Finally $p_n\sim n\log n$: $\pi(p_n)=n$, so
 $n\sim p_n/\log p_n$, i.e.\ $p_n\sim n\log p_n$; taking logarithms
