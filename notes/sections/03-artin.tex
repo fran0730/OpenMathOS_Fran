@@ -1,0 +1,130 @@
+\section{Automorphisms, fixed fields and Artin's theorem}\label{sec:3}
+
+Let $K/k$ be a field extension and $G\le\Aut_k(K)$ a group of
+$k$-automorphisms of $K$.  Its \emph{fixed field} is
+\[
+  K^{G}\;=\;\{x\in K : \sigma(x)=x\ \text{for all }\sigma\in G\},
+\]
+a subfield of $K$ containing $k$.  The central fact is that for finite $G$
+the degree of $K/K^G$ is exactly $|G|$; the key ingredient is a lemma of
+Dedekind.
+
+\begin{lemma}[Dedekind's lemma]\label{lem:dedekind}
+Let $K$ and $L$ be fields and let $\sigma_1,\dots,\sigma_n\colon K\to L$ be
+distinct field homomorphisms.  Then $\sigma_1,\dots,\sigma_n$ are linearly
+independent over $L$ in the sense that if $c_1,\dots,c_n\in L$ satisfy
+\[
+  \sum_{i=1}^n c_i\,\sigma_i(x)\;=\;0\qquad\text{for all }x\in K,
+\]
+then $c_1=\dots=c_n=0$.
+\end{lemma}
+
+\begin{proof}
+Suppose not, and choose a relation
+$\sum_{i=1}^n c_i\sigma_i=0$ with as few non-zero coefficients $c_i$ as
+possible.  Then $n\ge2$ (if only one coefficient is non-zero, evaluate at
+$x=1$).  Relabel so that $c_1\neq0$ and $c_n\neq0$; since
+$\sigma_1\neq\sigma_n$ there exists $y\in K$ with
+$\sigma_1(y)\neq\sigma_n(y)$.  For every $x\in K$ we have both
+\[
+  \sum_{i=1}^n c_i\,\sigma_i(yx)=0
+  \qquad\text{and}\qquad
+  \sigma_n(y)\sum_{i=1}^n c_i\,\sigma_i(x)=0 .
+\]
+Subtracting and using that $\sigma_i$ is multiplicative gives
+\[
+  \sum_{i=1}^{n-1} c_i\,\bigl(\sigma_i(y)-\sigma_n(y)\bigr)\,\sigma_i(x)=0
+  \qquad\text{for all }x\in K .
+\]
+This is a relation among $\sigma_1,\dots,\sigma_{n-1}$ whose first
+coefficient $c_1(\sigma_1(y)-\sigma_n(y))$ is non-zero, contradicting the
+minimality of $n$.
+\end{proof}
+
+\begin{theorem}[Artin]\label{thm:artin}
+Let $K$ be a field and $G\le\Aut(K)$ a finite group of automorphisms of
+$K$.  Then
+\[
+  [K:K^G]\;=\;|G| .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $n=|G|$, $G=\{\sigma_1=\id,\sigma_2,\dots,\sigma_n\}$ and
+$F=K^G$.
+
+\emph{Step 1: $[K:F]\ge n$.}  Let $e_1,\dots,e_m$ be an $F$-basis of $K$
+and suppose $m<n$.  The $n$ vectors
+$v_i=(\sigma_i(e_1),\dots,\sigma_i(e_m))\in K^m$ are linearly dependent
+over $K$: there are $c_1,\dots,c_n\in K$, not all zero, with
+$\sum_i c_i\,v_i=0$.  This means $\sum_i c_i\,\sigma_i(e_j)=0$ for
+$j=1,\dots,m$, hence, for $x=\sum_j a_je_j\in K$ with $a_j\in F$,
+\[
+  \sum_i c_i\,\sigma_i(x)
+  =\sum_j a_j\sum_i c_i\,\sigma_i(e_j)=0 .
+\]
+So $\sum_i c_i\sigma_i=0$ is a non-trivial relation, contradicting
+Dedekind's lemma.  Thus $m\ge n$.
+
+\emph{Step 2: $[K:F]\le n$.}  Let $x_1,\dots,x_{n+1}\in K$; we show that
+they are linearly dependent over $F$.  Consider the system of $n$ linear
+equations in $n+1$ unknowns $c_1,\dots,c_{n+1}$:
+\[
+  \sum_{j=1}^{n+1}\sigma_i(x_j)\,c_j=0\qquad (i=1,\dots,n).
+\]
+It has a non-zero solution $(c_1,\dots,c_{n+1})\in K^{n+1}$.  Among all
+non-zero solutions choose one with the fewest non-zero entries; then every
+entry is non-zero (after relabelling, $c_1,\dots,c_r\neq0$ for some $r$ and
+the rest vanish).  For any $\tau\in G$, apply $\tau$ to the equations and
+use that $\{\tau\sigma_i\}=\{\sigma_i\}$ as a set: the vector
+$(\tau(c_1),\dots,\tau(c_r),0,\dots)$ is again a solution.  Hence, for
+every $\tau\in G$, both $c$ and $\tau(c)$ are solutions that are non-zero
+in the same $r$ positions, so they are proportional: there is
+$\lambda_\tau\in K$ with $\tau(c_j)=\lambda_\tau c_j$ for all $j$.
+Then $\lambda_\tau\lambda_\rho=\lambda_{\tau\rho}$ and
+$\lambda_{\tau^{-1}}=\lambda_\tau^{-1}$.  Moreover
+$\tau(c_1/c_j)=(\lambda_\tau c_1)/(\lambda_\tau c_j)=c_1/c_j$, so
+$c_1/c_j\in K^G=F$.  The first equation (for $i$ corresponding to
+$\sigma_i=\id$) reads $\sum_j x_jc_j=0$; dividing by $c_1$ gives
+\[
+  x_1+\sum_{j\ge2}(c_j/c_1)\,x_j=0,\qquad c_j/c_1\in F,
+\]
+a non-trivial $F$-linear dependence.  Hence $\dim FK\le n$.
+\end{proof}
+
+\begin{corollary}\label{cor:artin-galois}
+Let $K/k$ be a finite Galois extension.  Then
+\[
+  |\Gal(K/k)|\;=\;[K:k],\qquad K^{\Gal(K/k)}=k .
+\]
+\end{corollary}
+
+\begin{proof}
+For a finite Galois extension the number of $k$-embeddings
+$K\hookrightarrow\bar k$ equals $[K:k]$ (each root of each minimal
+polynomial contributes and they are all separable), and by normality every
+such embedding has image $K$, so $|\Gal(K/k)|=[K:k]$.  Artin's theorem then
+gives $[K:K^{\Gal(K/k)}]=|\Gal(K/k)|=[K:k]$, so
+$K^{\Gal(K/k)}=k$ by the tower law.
+\end{proof}
+
+\begin{corollary}\label{cor:galois-iff-fixed-field}
+Let $K/k$ be a finite extension.  Then $K/k$ is Galois if and only if
+$k=K^{\Aut_k(K)}$.
+\end{corollary}
+
+\begin{proof}
+One direction is Corollary~\ref{cor:artin-galois}.  Conversely, if
+$k=K^{\Aut_k(K)}$, Artin's theorem gives
+$[K:k]=|\Aut_k(K)|$, so $\Aut_k(K)$ has $[K:k]$ elements; hence every
+$k$-embedding $K\to\bar k$ has image $K$ and is separable, so $K/k$ is
+normal and separable.
+\end{proof}
+
+In Lean, Dedekind's lemma is used inside the proof of Artin's theorem; the
+theorem itself is
+\leanref{GaloisNotes.S3.artin_finrank_fixedField_eq_card} and its
+group-action form is \leanref{GaloisNotes.S3.artin_finrank_eq_card}.  The
+corollaries are \leanref{GaloisNotes.S3.card_gal_eq_finrank},
+\leanref{GaloisNotes.S3.fixedField_top_eq_bot} and
+\leanref{GaloisNotes.S3.isGalois_of_fixedField_top_eq_bot}.

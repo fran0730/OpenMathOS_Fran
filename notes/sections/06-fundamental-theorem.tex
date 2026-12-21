@@ -1,0 +1,139 @@
+\section{The fundamental theorem for infinite extensions}\label{sec:6}
+
+Let $K/k$ be a Galois extension, possibly infinite, let $G=\Gal(K/k)$ with
+the Krull topology (Definition~\ref{def:krull}), and let $\mathcal L$ again
+be the set of finite Galois intermediate extensions of $k$ in $K$.
+
+\begin{theorem}[Fundamental theorem of infinite Galois theory]\label{thm:main}
+Let $K/k$ be Galois and $G=\Gal(K/k)$.  Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item the maps
+        \[
+          L\longmapsto\Gal(K/L),\qquad H\longmapsto K^H
+        \]
+        are mutually inverse, inclusion-reversing bijections between the
+        intermediate fields $k\subseteq L\subseteq K$ and the
+        \emph{closed} subgroups of $G$;
+  \item for every intermediate field $L$ one has
+        $[K:L]=|\Gal(K/L)|$, $[L:k]=[G:\Gal(K/L)]$, and $L/k$ is finite
+        if and only if $\Gal(K/L)$ is open in $G$;
+  \item $L/k$ is Galois if and only if $\Gal(K/L)$ is a normal subgroup
+        of $G$; in that case restriction gives an isomorphism of
+        topological groups $\Gal(L/k)\cong G/\Gal(K/L)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.}  For every intermediate field $L$ the subgroup $\Gal(K/L)$
+is closed: this is Lemma~\ref{lem:fixing-subgroup-closed}.
+
+\emph{Step 2: $K^{\Gal(K/L)}=L$.}  The inclusion $\supseteq$ holds by
+definition.  For the other one, let $x\in K\setminus L$.  The extension
+$K/L$ is Galois (normal and separable are inherited by intermediate
+extensions: any irreducible polynomial over $L$ with a root in $K$ divides
+the minimal polynomial over $k$ of that root), so the minimal polynomial
+$p$ of $x$ over $L$ has distinct roots, all of which lie in $K$.  Since
+$x\notin L$ we have $\deg p\ge2$, so $p$ has a root $\beta\neq x$ in $K$.
+The map $L(x)\to K$, $x\mapsto\beta$, is an $L$-embedding, hence extends
+to a $k$-embedding $K\to\bar k$, whose image is $K$ by normality of $K/k$;
+the resulting automorphism $\sigma\in\Gal(K/L)$ satisfies
+$\sigma(x)=\beta\neq x$.  So $x\notin K^{\Gal(K/L)}$.
+
+\emph{Step 3: for a closed subgroup $H\le G$ one has
+$\Gal(K/K^H)=H$.}  The inclusion $H\subseteq\Gal(K/K^H)$ is clear.  Let
+$H'=\Gal(K/K^H)$, a closed subgroup by Step 1, and suppose $\tau\in H'$.
+We show $\tau\in H$.
+
+For $M\in\mathcal L$ let $U_M=\Gal(K/M)$, an open normal subgroup of $G$
+with $G/U_M\cong\Gal(M/k)$.  Let
+$H_M=HU_M/U_M\le G/U_M$; under the isomorphism $G/U_M\cong\Gal(M/k)$ it
+corresponds to a subgroup of $\Gal(M/k)$ and hence, by the finite Galois
+correspondence (Theorem~\ref{thm:finite-correspondence}), to an
+intermediate field $L_M\subseteq M$.  Its fixing subgroup in $G$ is the
+preimage of $H_M$, which is $HU_M$, so
+\[
+  \Gal(K/L_M)\;=\;HU_M .
+\]
+We claim $K^H=\bigcup_{M\in\mathcal L}L_M$.  Indeed, if $x\in L_M$ and
+$\sigma\in H\subseteq HU_M=\Gal(K/L_M)$ then $\sigma(x)=x$, so
+$L_M\subseteq K^H$.  Conversely, if $x\in K^H$, choose $M\in\mathcal L$
+containing $x$; every element of $H$ fixes $x$, hence $x$ is fixed by the
+image $H_M$ of $H$ in $\Gal(M/k)$, i.e.\ $x\in M^{H_M}=L_M$.
+
+Consequently, since $L\mapsto\Gal(K/L)$ reverses inclusions and every
+intermediate field is a union over the $M\in\mathcal L$ containing it,
+\[
+  H'\;=\;\Gal(K/K^H)\;=\;\bigcap_{M\in\mathcal L}\Gal(K/L_M)
+  \;=\;\bigcap_{M\in\mathcal L}HU_M .
+\]
+Finally $\bigcap_M HU_M=H$: clearly $H\subseteq HU_M$ for all $M$; and if
+$\sigma\notin H$, then $H$ is closed and disjoint from $\sigma$, so there
+is a basic open neighbourhood $\sigma U_M$ of $\sigma$ with
+$\sigma U_M\cap H=\emptyset$; then $\sigma\notin HU_M$ (if $\sigma=hu$
+with $h\in H,u\in U_M$, then $h=\sigma u^{-1}\in\sigma U_M\cap H$).  Thus
+$H'\subseteq\bigcap_M HU_M=H$ and $\tau\in H$.
+
+\emph{Step 4: the bijection and the order reversal.}  Steps 1--3 say that
+the two maps between intermediate fields and closed subgroups are inverse
+to each other.  They reverse inclusions by the definitions, and the second
+statement about degrees follows from the finite case applied to $K/L$ (for
+$[K:L]=|\Gal(K/L)|$) and from $[K:k]=[K:L][L:k]$ together with
+$|G|=[G:\Gal(K/L)]\cdot|\Gal(K/L)|$.
+
+\emph{Step 5: finite versus open.}  This is Theorem~\ref{thm:krull-profinite}.
+
+\emph{Step 6: normal subgroups.}  Let $L$ be an intermediate field and
+$H=\Gal(K/L)$.  The restriction map
+$\rho\colon G\to\Gal(L/k)$ is a homomorphism with kernel $H$.  If $L/k$
+is Galois, then every $k$-automorphism of $L$ extends to an element of
+$G$ (extension lemma, as in the proof of
+Theorem~\ref{thm:finite-correspondence}), so $\rho$ is surjective and
+$G/H\cong\Gal(L/k)$; in particular $H$ is normal.  Conversely, if $H$ is
+normal, then for $g\in G$
+\[
+  K^{gHg^{-1}}\;=\;g\bigl(K^H\bigr)\;=\;g(L),
+\]
+so $g(L)=K^{H}=L$ for all $g\in G$; hence every $k$-embedding of $L$ into
+$\bar k$ (which extends to an element of $G$) has image $L$, and $L/k$ is
+normal by Proposition~\ref{prop:normal-characterisations}; it is
+separable because $K/k$ is.  The quotient map is a continuous
+homomorphism, as the restriction of the inverse limit description, so the
+isomorphism is one of topological groups.
+\end{proof}
+
+\begin{remark}[Why closed subgroups and not all of them]
+If $H\le G$ is any subgroup and $\bar H$ is its closure, then
+$K^{\bar H}=K^H$: a field fixed by $H$ is fixed by $\bar H$ by
+continuity of the action.  So two different subgroups $H\subsetneq\bar H$
+have the same fixed field, and the correspondence can only be bijective
+on closed subgroups.  Non-closed subgroups are easy to come by: see
+Example~\ref{ex:dense} below.
+\end{remark}
+
+\begin{corollary}\label{cor:infinite-dictionary}
+Under the bijection of Theorem~\ref{thm:main}:
+\[
+  \begin{array}{c@{\qquad}c}
+    \text{intermediate field }L & \text{closed subgroup }\Gal(K/L)\\
+    \hline
+    L=k & G \\
+    L=K & \{1\}\\
+    L/k\text{ finite} & \Gal(K/L)\text{ open}\\
+    L/k\text{ Galois} & \Gal(K/L)\text{ normal}\\
+    L/k\text{ finite Galois} & \Gal(K/L)\text{ open and normal}\\
+    L_1L_2 & \Gal(K/L_1)\cap\Gal(K/L_2)\\
+    L_1\cap L_2 & \overline{\langle\Gal(K/L_1),\Gal(K/L_2)\rangle}
+  \end{array}
+\]
+\end{corollary}
+
+Lean: \texttt{Galois/FundamentalTheorem.lean}.  The correspondence is
+\leanref{GaloisNotes.S6.infiniteGaloisCorrespondence}; the two round trips
+are \leanref{GaloisNotes.S6.fixedField_fixingSubgroup} and
+\leanref{GaloisNotes.S6.fixingSubgroup_fixedField}; closedness and
+openness are \leanref{GaloisNotes.S6.fixingSubgroup_isClosed} and
+\leanref{GaloisNotes.S6.isOpen_iff_finite}; the normal subgroup criterion
+is \leanref{GaloisNotes.S6.normal_iff_isGalois}; the quotient is
+\leanref{GaloisNotes.S6.normalAutEquivQuotient}; and the combination of
+the two finiteness conditions is
+\leanref{GaloisNotes.S6.isOpen_and_normal_iff}.

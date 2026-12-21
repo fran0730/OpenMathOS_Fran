@@ -1,0 +1,153 @@
+\section{Infinite extensions: profinite groups and the Krull topology}\label{sec:5}
+
+From now on $K/k$ is an algebraic Galois extension, not necessarily
+finite, and $G=\Gal(K/k)$.  The finite Galois correspondence cannot hold
+for \emph{all} subgroups of $G$: when $K/k$ is infinite, $G$ is infinite
+and there are subgroups that are not of the form $\Gal(K/L)$ (for instance,
+with $K=\overline{\Q}$ the identity subgroup $\{1\}$ fixes $\overline{\Q}$
+itself, but so does any dense subgroup; see the examples in
+Section~\ref{sec:7}).  The right notion is that of a \emph{closed}
+subgroup for a topology on $G$, the Krull topology.
+
+\subsection{Profinite groups}
+
+\begin{definition}[Inverse limit]\label{def:inverse-limit}
+Let $(I,\le)$ be a directed set and, for each $i\in I$, a finite group
+$G_i$; suppose given homomorphisms $\pi_{ij}\colon G_i\to G_j$ for
+$j\le i$ with $\pi_{ii}=\id$ and $\pi_{jk}\pi_{ij}=\pi_{ik}$.  The
+\emph{inverse limit} is
+\[
+  \varprojlim_i G_i
+  \;=\;\Bigl\{(g_i)_{i\in I}\in\prod_{i\in I}G_i
+  \;:\; \pi_{ij}(g_i)=g_j\ \text{for all }j\le i\Bigr\},
+\]
+an abelian group, and a group at any rate, with the topology induced from
+the product topology on $\prod_iG_i$, where each finite $G_i$ carries the
+discrete topology.
+\end{definition}
+
+\begin{proposition}\label{prop:inverse-limit-properties}
+The inverse limit $\varprojlim_iG_i$ is a closed subgroup of
+$\prod_iG_i$.  If the index set is countable, or if all transition maps
+$\pi_{ij}$ are surjective, then all projections
+$\varprojlim_iG_i\to G_j$ are surjective.  A \emph{profinite group} is a
+topological group isomorphic to an inverse limit of finite groups; it is
+compact, Hausdorff, and totally disconnected, and the open subgroups form
+a basis of neighbourhoods of the identity (among the subgroups).
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Closedness is a conjunction of equalities of continuous functions on the
+Hausdorff space $\prod_iG_i$; compactness is Tychonoff's theorem;
+Hausdorffness and total disconnectedness hold because the product of
+discrete spaces has them and closed subspaces inherit them.  If
+$g_j\in G_j$ is given, the set of tuples over the cofinal subset
+$\{i\ge j\}$ is non-empty by compactness, once finite intersections are
+non-empty, which is what surjectivity of the transition maps gives.
+\end{proof}
+
+\subsection{The Galois group as an inverse limit}
+
+Let $\mathcal L$ be the set of intermediate fields $L$ with $k\subseteq
+L\subseteq K$ and $L/k$ finite Galois.  It is directed by inclusion: if
+$L_1,L_2\in\mathcal L$ then the compositum $L_1L_2$ is again finite Galois
+over $k$ and contains both.  For $L\in\mathcal L$ let
+\[
+  \pi_L\colon G=\Gal(K/k)\longrightarrow\Gal(L/k),\qquad \sigma\mapsto\sigma|_L .
+\]
+
+\begin{lemma}\label{lem:restriction-surjective}
+For every $L\in\mathcal L$ the map $\pi_L$ is a surjective group
+homomorphism with kernel $\Gal(K/L)$; and $\sigma\in G$ is the identity
+if and only if $\pi_L(\sigma)=\id$ for all $L\in\mathcal L$.
+\end{lemma}
+
+\begin{proof}
+$\pi_L$ is a homomorphism because restriction is compatible with
+composition.  Its kernel is $\Gal(K/L)$ by definition.  Surjectivity: an
+automorphism of $L/k$ extends to a $k$-embedding of $K$ into an algebraic
+closure, and by normality of $K/k$ every such embedding has image $K$; so
+it extends to an element of $G$ (this is the extension lemma used in the
+proof of Theorem~\ref{thm:finite-correspondence}).  For the last statement:
+if $\sigma\neq\id$ there is $x\in K$ with $\sigma(x)\neq x$; the normal
+closure of $k(x)$ in $K$ is a finite Galois extension $L/k$ (finitely many
+roots, all in $K$ by normality), so $x\in L$ and $\pi_L(\sigma)\neq\id$.
+\end{proof}
+
+\begin{theorem}\label{thm:galois-inverse-limit}
+The maps $\pi_L$ induce an isomorphism of groups
+\[
+  G=\Gal(K/k)\;\xrightarrow{\ \sim\ }\;
+  \varprojlim_{L\in\mathcal L}\Gal(L/k),
+  \qquad \sigma\longmapsto(\pi_L(\sigma))_{L\in\mathcal L},
+\]
+which is a homeomorphism for the topology of the right hand side and the
+\emph{Krull topology} of Definition~\ref{def:krull}.
+\end{theorem}
+
+\begin{proof}
+The map is a homomorphism, injective by the last assertion of
+Lemma~\ref{lem:restriction-surjective}.  If $(g_L)_L$ is a compatible
+family, define $\sigma\colon K\to K$ by $\sigma(x)=g_L(x)$ for any
+$L\in\mathcal L$ containing $x$; this is well defined because the family is
+compatible, and it is an automorphism because each $g_L$ is one and every
+element of $K$ lies in some $L\in\mathcal L$ (Lemma~\ref{lem:restriction-surjective}).
+So the map is surjective.
+\end{proof}
+
+\begin{definition}[Krull topology]\label{def:krull}
+The \emph{Krull topology} on $G=\Gal(K/k)$ is the coarsest topology for
+which all the restriction maps $\pi_L\colon G\to\Gal(L/k)$ ($L\in\mathcal L$)
+are continuous, where each finite group $\Gal(L/k)$ is discrete.
+Equivalently, the sets
+\[
+  \{\sigma\in G:\sigma|_L=1\}=\Gal(K/L)\qquad(L\in\mathcal L)
+\]
+form a basis of open neighbourhoods of $1$, and the cosets
+$\sigma\Gal(K/L)$ form a basis of open sets.
+\end{definition}
+
+\begin{theorem}\label{thm:krull-profinite}
+Let $K/k$ be Galois.  With the Krull topology, $G=\Gal(K/k)$ is a
+profinite group: it is compact, Hausdorff and totally disconnected, and
+its open subgroups are exactly the subgroups $\Gal(K/L)$ with $L/k$
+finite.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:galois-inverse-limit}, $G$ is homeomorphic to the
+inverse limit $\varprojlim_L\Gal(L/k)$, which is compact, Hausdorff and
+totally disconnected by Proposition~\ref{prop:inverse-limit-properties}.
+It remains to identify the open subgroups.  If $[L:k]<\infty$ and $L/k$
+is not yet Galois, replace $L$ by the normal closure $M$ of $L$ in $K$:
+$M/k$ is finite Galois (finitely many conjugates, all in $K$ by normality)
+and $\Gal(K/M)\subseteq\Gal(K/L)$, so $\Gal(K/L)$ is a union of cosets of
+the open subgroup $\Gal(K/M)$ and is open.  Conversely, if
+$\Gal(K/L)$ is open it contains a basic open subgroup $\Gal(K/M)$ with
+$M\in\mathcal L$; then $\Gal(K/M)\subseteq\Gal(K/L)$, so
+$L\subseteq K^{\Gal(K/M)}=M$ (Theorem~\ref{thm:finite-correspondence}),
+whence $[L:k]\le[M:k]<\infty$.
+\end{proof}
+
+\begin{lemma}\label{lem:fixing-subgroup-closed}
+For every intermediate field $L$ the subgroup $\Gal(K/L)$ is closed in
+the Krull topology.
+\end{lemma}
+
+\begin{proof}
+$\Gal(K/L)=\bigcap_{M}\Gal(K/M)$, the intersection running over the
+$M\in\mathcal L$ containing $L$: a $\sigma$ fixes $L$ pointwise if and
+only if it fixes each element of $L$, and every element $x\in L$ lies in
+such an $M$ (Lemma~\ref{lem:restriction-surjective}).  Each $\Gal(K/M)$ is
+open, and each is also closed, being the complement of the union of its
+non-trivial cosets; an intersection of closed sets is closed.
+\end{proof}
+
+Lean: \texttt{Galois/KrullTopology.lean}.  The Hausdorff and totally
+separated properties are \leanref{GaloisNotes.S5.krull_t2} and
+\leanref{GaloisNotes.S5.krull_totallySeparated}; openness and closedness
+of the fixing subgroups of finite intermediate fields are
+\leanref{GaloisNotes.S5.fixingSubgroup_isOpen} and
+\leanref{GaloisNotes.S5.fixingSubgroup_isClosed}; compactness is
+\leanref{GaloisNotes.S5.compactSpace_gal} and the identification with the
+inverse limit is \leanref{GaloisNotes.S5.galEquivLimit}.

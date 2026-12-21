@@ -1,0 +1,140 @@
+\section{Splitting fields, normal and separable extensions}\label{sec:2}
+
+\begin{definition}[Splitting field]\label{def:splitting}
+Let $f\in k[x]$ be non-constant.  A field $K\supseteq k$ is a
+\emph{splitting field} of $f$ over $k$ if $f$ factors into linear factors
+\[
+  f(x)=c\,(x-\alpha_1)\cdots(x-\alpha_n)\qquad(c\in k^\times,\ \alpha_i\in K)
+\]
+over $K$, and $K=k(\alpha_1,\dots,\alpha_n)$ is generated over $k$ by the
+roots of $f$.
+\end{definition}
+
+\begin{theorem}[Existence and uniqueness]\label{thm:splitting-field}
+Every non-constant $f\in k[x]$ has a splitting field over $k$, and any two
+splitting fields of $f$ are $k$-isomorphic.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+\emph{Existence} is by induction on $\deg f$.  If $\deg f=1$ then $K=k$.
+Otherwise let $p$ be an irreducible factor of $f$ and let
+$k_1=k[x]/(p)=k(\alpha)$ be the field obtained by adjoining a root of $p$
+(Proposition~\ref{prop:minpoly}); over $k_1$ the polynomial $f$ has the
+root $\alpha$ and we may write $f=(x-\alpha)f_1$ with $\deg f_1=\deg f-1$.
+By induction $f_1$ has a splitting field over $k_1$, which is then a
+splitting field of $f$ over $k$.
+
+\emph{Uniqueness} follows from the same induction together with the
+\emph{extension lemma}: if $k\subseteq K$ is algebraic and $\Omega$ is
+algebraically closed, every $k$-homomorphism $K\to\Omega$ extends to any
+algebraic extension of $K$ (Zorn's lemma; or transfinite induction on a
+well-ordering of a basis of the extension).  Applying this to the two
+splitting fields $K,K'$ of $f$ embedded in an algebraic closure $\bar k$,
+the identity of $k$ extends to a $k$-isomorphism $K\to K'$.
+\end{proof}
+
+\begin{definition}[Normal extension]\label{def:normal}
+An algebraic extension $K/k$ is \emph{normal} if every irreducible
+polynomial $p\in k[x]$ that has a root in $K$ splits completely over $K$:
+\[
+  p(\alpha)=0,\ \alpha\in K,\ p \text{ irreducible}
+  \quad\Longrightarrow\quad
+  p(x)=c\prod_{i}(x-\beta_i)\ \text{with all }\beta_i\in K .
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:normal-characterisations}
+For an algebraic extension $K/k$ the following are equivalent:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item $K/k$ is normal;
+  \item $K$ is the splitting field over $k$ of a family of polynomials in
+        $k[x]$;
+  \item every $k$-embedding $\sigma\colon K\hookrightarrow\bar k$ has image
+        $K$ (equivalently, $\sigma(K)=K$ for all such $\sigma$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+(1)$\Rightarrow$(3): if $\alpha\in K$ and $\sigma\colon K\to\bar k$ fixes
+$k$, then $\sigma(\alpha)$ is a root of $m_\alpha\in k[x]$; since $K/k$ is
+normal and $m_\alpha$ has a root $\alpha\in K$, it splits over $K$, so
+$\sigma(\alpha)\in K$.  (3)$\Rightarrow$(2): $K$ is generated over $k$ by
+its elements, and each of them is a root of a polynomial that splits in
+$K$; take the family of minimal polynomials.  (2)$\Rightarrow$(1): if
+$K$ is the splitting field of a family $(f_i)$ and $p$ is irreducible over
+$k$ with a root $\alpha\in K$, take a root $\beta\in\bar k$ of $p$; there
+is a $k$-isomorphism $k(\alpha)\to k(\beta)$ sending $\alpha$ to $\beta$
+(Proposition~\ref{prop:minpoly}), which extends to an isomorphism of
+splitting fields; the image of $K$ is again a splitting field of the
+$(f_i)$, so it is $K$ by uniqueness, and hence $\beta\in K$.
+\end{proof}
+
+\begin{definition}[Separable elements and extensions]\label{def:separable}
+An algebraic element $\alpha$ over $k$ is \emph{separable} if its minimal
+polynomial $m_\alpha\in k[x]$ has distinct roots in $\bar k$.  An
+algebraic extension $K/k$ is \emph{separable} if every element of $K$ is
+separable over $k$.
+\end{definition}
+
+\begin{proposition}\label{prop:separable-char-p}
+Let $\alpha$ be algebraic over $k$ with minimal polynomial $m$.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item If $\operatorname{char}k=0$ then $m$ has distinct roots: every
+        algebraic extension of a field of characteristic $0$ is separable.
+  \item If $\operatorname{char}k=p>0$ then $m$ has a repeated root if and
+        only if $m\in k[x^p]$, i.e.\ $m'(x)=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+A polynomial $m$ has a repeated root in $\bar k$ exactly when
+$\gcd(m,m')\neq1$, and since $m$ is irreducible this happens exactly when
+$m'=0$.  In characteristic $p$, $m'=0$ means that every exponent occurring
+in $m$ is divisible by $p$, i.e.\ $m\in k[x^p]$.  In characteristic $0$,
+$m'\neq0$ has smaller degree, so $\gcd(m,m')=1$.
+\end{proof}
+
+\begin{definition}[Perfect field]\label{def:perfect}
+A field $k$ is \emph{perfect} if every algebraic extension of $k$ is
+separable.  Fields of characteristic $0$ and finite fields are perfect:
+in characteristic $0$ this is Proposition~\ref{prop:separable-char-p}, and
+over $\F_q$ the Frobenius $x\mapsto x^q$ is bijective, so an irreducible
+polynomial cannot lie in $k[x^p]$.
+\end{definition}
+
+\begin{definition}[Galois extension]\label{def:galois}
+An algebraic extension $K/k$ is \emph{Galois} if it is normal and
+separable.  Its \emph{Galois group} is the group
+\[
+  \Gal(K/k)\;=\;\Aut_k(K)\;=\;\{\sigma\colon K\xrightarrow{\sim}K \text{ a
+  field automorphism with }\sigma|_k=\id\}
+\]
+of $k$-automorphisms of $K$, with composition as multiplication.
+\end{definition}
+
+\begin{proposition}\label{prop:separable-splitting-galois}
+Let $K/k$ be algebraic.  Then $K/k$ is Galois if and only if $K$ is the
+splitting field over $k$ of a family of separable polynomials.
+\end{proposition}
+
+\begin{proof}
+If $K/k$ is normal then by Proposition~\ref{prop:normal-characterisations}
+$K$ is the splitting field of a family of polynomials, and separability
+says that every element is a root of a separable polynomial, so the family
+of minimal polynomials of a generating set consists of separable
+polynomials.  Conversely, a splitting field of separable polynomials is
+normal by Proposition~\ref{prop:normal-characterisations} and separable
+because the roots are separable and separability is preserved by forming
+compositums of separable extensions.
+\end{proof}
+
+The Lean contributions for this section are in
+\texttt{Galois/SplittingNormalSeparable.lean}: the definition of Galois
+extensions is unpacked in
+\leanref{GaloisNotes.S2.isGalois_iff_separable_and_normal}, the splitting
+of minimal polynomials by
+\leanref{GaloisNotes.S2.minpoly_splits_of_isGalois}, separability by
+\leanref{GaloisNotes.S2.separable_of_isGalois}, the splitting-field
+criterion by
+\leanref{GaloisNotes.S2.isGalois_of_separable_splitting_field}, and
+algebraicity by \leanref{GaloisNotes.S2.isAlgebraic_of_isGalois}.

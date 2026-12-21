@@ -1,5 +1,5 @@
 % =====================================================================
-%  preamble.tex -- packages for the Galois theory notes
+%  preamble.tex -- packages and macros for the Galois theory notes
 % =====================================================================
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -7,7 +7,9 @@
 \usepackage[margin=2.4cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{enumitem}
+\usepackage{booktabs}
 \usepackage{microtype}
+\usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 
 \theoremstyle{plain}
@@ -31,3 +33,9 @@
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\F}{\mathbb{F}}
+\newcommand{\psub}[1]{\mathbb{#1}}
+
+% Lean cross-reference: \leanref{GaloisNotes.S1.tower_law}
+\newcommand{\leanref}[1]{%
+  \par\smallskip\noindent
+  {\footnotesize\color{black!55}\textit{Lean:}\ \texttt{\detokenize{#1}}}}
