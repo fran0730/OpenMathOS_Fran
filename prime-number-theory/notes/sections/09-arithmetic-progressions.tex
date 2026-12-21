@@ -1,0 +1,432 @@
+\section{Dirichlet characters and the Prime Number Theorem in
+arithmetic progressions}\label{sec:9}
+
+The proof of the Prime Number Theorem in Section~\ref{sec:6} used a
+single function, $\zeta$, and the non-vanishing of $\zeta$ on
+$\operatorname{Re}s=1$.  For primes in a fixed arithmetic progression
+one replaces $\zeta$ by the Dirichlet $L$-functions $L(s,\chi)$, one
+for each character $\chi$ modulo $q$.  This section states and proves
+what is needed, and corrects the oversimplified remark of
+Section~\ref{sec:8}: the analogue of ``$\zeta$ has no zeros on
+$\operatorname{Re}s=1$'' is \emph{not} the classical theorem
+$L(1,\chi)\ne0$ of Dirichlet (1837) --- that gives only the
+infinitude of primes in the progression --- but the non-vanishing of
+$L(s,\chi)$ on the whole line $\operatorname{Re}s=1$.
+
+\subsection{Dirichlet characters}
+
+\begin{definition}[Dirichlet character]\label{def:dirichlet-character}
+Let $q\ge1$.  A \emph{Dirichlet character modulo $q$} is a homomorphism
+of multiplicative groups
+\[
+  \chi\colon(\Z/q\Z)^{\times}\to\C^{\times},
+\]
+extended to $\N_{\ge1}$ by $\chi(n)=\chi(n\bmod q)$ if
+$\gcd(n,q)=1$ and $\chi(n)=0$ otherwise.  The \emph{principal
+character} $\chi_0$ is the character with $\chi_0(n)=1$ for
+$\gcd(n,q)=1$.  A character is \emph{real} if its values lie in
+$\{\pm1\}$, and \emph{non-principal} if $\chi\ne\chi_0$.
+\end{definition}
+
+\begin{remark}\label{rem:char-basic}
+$\chi$ is completely multiplicative: $\chi(mn)=\chi(m)\chi(n)$ for all
+$m,n\ge1$.  There are exactly $\varphi(q)$ characters modulo $q$
+(because $(\Z/q\Z)^\times$ is a finite abelian group of order
+$\varphi(q)$ and $\C^\times$ contains all roots of unity of order
+dividing $\varphi(q)$); they form a group under pointwise
+multiplication, with $\chi^{-1}=\bar\chi$, the complex conjugate.
+\end{remark}
+
+\begin{proposition}[Orthogonality]\label{prop:orthogonality}
+Let $q\ge1$ and let $\chi,\psi$ be characters modulo $q$.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item $\displaystyle\sum_{a\in(\Z/q\Z)^\times}\chi(a)\,\bar\psi(a)
+        =\begin{cases}\varphi(q),&\chi=\psi,\\0,&\chi\ne\psi.\end{cases}$
+  \item For all $n,m\ge1$ with $\gcd(m,q)=1$,
+        \[
+          \frac1{\varphi(q)}\sum_{\chi}\chi(n)\,\bar\chi(m)
+          =\begin{cases}
+            1,& n\equiv m\pmod q,\\
+            0,&\text{otherwise,}
+          \end{cases}
+        \]
+        the sum running over all $\varphi(q)$ characters modulo $q$.
+  \item $\sum_{n=1}^{q}\chi(n)=0$ if $\chi\ne\chi_0$, and
+        $=\varphi(q)$ if $\chi=\chi_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) is the standard orthogonality of characters of a finite abelian
+group: if $\chi\ne\psi$ there is $b\in(\Z/q\Z)^\times$ with
+$\chi(b)\ne\psi(b)$, and multiplying the sum by $\chi(b)\bar\psi(b)$
+permutes the terms, so the sum equals its multiple and must vanish.
+
+(2) Put $S(n,m)=\sum_\chi\chi(n)\bar\chi(m)$.  If $\gcd(n,q)>1$ then
+$\chi(n)=0$ for all $\chi$ and $S=0$; if $\gcd(m,q)>1$ then
+$\bar\chi(m)=0$ likewise.  If both are coprime, write
+$n\equiv mk$ with $k\in(\Z/q\Z)^\times$; then
+$S=\sum_\chi\chi(k)$ which equals $\varphi(q)$ if $k=1$ and $0$
+otherwise by the same argument as (1) applied to the group of
+characters (a finite abelian group of order $\varphi(q)$).
+
+(3) If $\chi\ne\chi_0$, choose $b$ with $\chi(b)\ne1$; multiplication
+by $b$ permutes the residue classes and multiplies the sum by
+$\chi(b)$.  For $\chi_0$ the sum counts the units.
+\end{proof}
+
+\begin{corollary}[Expansion of an arithmetic function in characters]
+\label{cor:expansion}
+Let $q\ge1$ and $\gcd(a,q)=1$.  For every function
+$f\colon\N_{\ge1}\to\C$,
+\[
+  \sum_{\substack{n\le x\\ n\equiv a\ (\mathrm{mod}\ q)}}f(n)
+  \;=\;\frac1{\varphi(q)}\sum_{\chi}\bar\chi(a)
+  \sum_{n\le x}\chi(n)f(n).
+\]
+\end{corollary}
+
+\begin{proof}
+Multiply the right-hand side by $\varphi(q)$:
+$\sum_{n\le x}f(n)\sum_\chi\bar\chi(a)\chi(n)$, and the inner sum is
+$\varphi(q)$ or $0$ by Proposition~\ref{prop:orthogonality}(2).
+\end{proof}
+
+\subsection{Dirichlet \texorpdfstring{$L$}{L}-functions}
+
+\begin{definition}\label{def:L-function}
+For a character $\chi$ modulo $q$ and $\operatorname{Re}s>1$ put
+\[
+  L(s,\chi)=\sum_{n\ge1}\frac{\chi(n)}{n^s}.
+\]
+\end{definition}
+
+\begin{proposition}[Euler product]\label{prop:euler-L}
+For $\operatorname{Re}s>1$,
+\[
+  L(s,\chi)=\prod_{p}\Bigl(1-\chi(p)p^{-s}\Bigr)^{-1}
+  =\prod_{p\nmid q}\Bigl(1-\chi(p)p^{-s}\Bigr)^{-1},
+\]
+converging absolutely, and $L(s,\chi)\ne0$ there.
+\end{proposition}
+
+\begin{proof}
+The same expansion as for $\zeta$
+(Theorem~\ref{thm:euler-product}), using that $\chi$ is completely
+multiplicative and $|\chi(p)|\le1$: for a finite set $S$ of primes,
+$\prod_{p\in S}(1-\chi(p)p^{-s})^{-1}=\sum_{n\in\mathcal N_S}\chi(n)n^{-s}$
+where $\mathcal N_S$ is the set of integers with prime factors in $S$.
+Letting $S$ grow and using absolute convergence gives the formula.  A
+product of non-zero factors is non-zero.
+\end{proof}
+
+\begin{proposition}\label{prop:L-continuation}
+Let $\chi\ne\chi_0$ be a character modulo $q$.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item The partial sums $\sum_{n\le x}\chi(n)$ are bounded by
+        $\varphi(q)$.
+  \item The series $\sum_n\chi(n)n^{-s}$ converges for
+        $\operatorname{Re}s>0$ and defines a holomorphic function
+        $L(s,\chi)$ there (so $L(s,\chi)$ is regular at $s=1$).
+\end{enumerate}
+For $\chi=\chi_0$,
+\[
+  L(s,\chi_0)=\zeta(s)\prod_{p\mid q}\bigl(1-p^{-s}\bigr),
+\]
+which extends meromorphically to $\operatorname{Re}s>0$ with a simple
+pole at $s=1$ and residue $\varphi(q)/q$.
+\end{proposition}
+
+\begin{proof}
+(1) By Proposition~\ref{prop:orthogonality}(3) the sum over a full
+period vanishes, so the partial sums are those of a partial period,
+hence bounded by $\varphi(q)$.
+
+(2) Abel summation (Proposition~\ref{prop:abel}) with
+$a_n=\chi(n)$ and $f(t)=t^{-s}$ bounds the partial sums of
+$\sum\chi(n)n^{-s}$ on $\operatorname{Re}s\ge\sigma_0>0$ by
+$C(\sigma_0)\,x^{-\sigma_0}$, and the series converges uniformly on
+compacta; being a uniform limit of holomorphic functions it is
+holomorphic.
+
+For $\chi_0$: $L(s,\chi_0)=\sum_{(n,q)=1}n^{-s}
+=\zeta(s)\prod_{p\mid q}(1-p^{-s})$ by the Euler product.  The
+product over the finitely many $p\mid q$ is holomorphic near $s=1$ and
+equals $\prod_{p\mid q}(1-1/p)=\varphi(q)/q$ at $s=1$, which is the
+residue.
+\end{proof}
+
+\begin{theorem}[Non-vanishing on the line]\label{thm:L-nonvanishing}
+Let $\chi$ be a non-principal character modulo $q$.  Then
+\[
+  L(s,\chi)\ne0\qquad\text{for every }s\text{ with }
+  \operatorname{Re}s=1 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $L(1,\chi)\ne0$ (Dirichlet).}
+If $\chi$ is real ($\chi^2=\chi_0$), then for real $\sigma>1$ the
+Euler product gives
+\[
+  \zeta(\sigma)L(\sigma,\chi)=\prod_{p}\bigl(1-p^{-\sigma}\bigr)^{-1}
+  \bigl(1-\chi(p)p^{-\sigma}\bigr)^{-1}\ \ge\ 1,
+\]
+because each factor is $\ge1$: it equals $(1-p^{-2\sigma})^{-1}$ if
+$\chi(p)=-1$, $(1-p^{-\sigma})^{-2}$ if $\chi(p)=1$ and
+$(1-p^{-\sigma})^{-1}$ if $\chi(p)=0$.  If $L(1,\chi)=0$ then
+$L(\sigma,\chi)=O(\sigma-1)$ and $\zeta(\sigma)=O((\sigma-1)^{-1})$
+(Theorem~\ref{thm:continuation}), so the product tends to $0$ as
+$\sigma\to1^+$, contradicting $\ge1$.
+
+If $\chi$ is not real, then $\bar\chi\ne\chi$ is another non-principal
+character with $L(1,\bar\chi)=\overline{L(1,\chi)}$, so $L(1,\chi)=0$
+would give a double zero of the product $\zeta\cdot L(s,\chi)\cdot
+L(s,\bar\chi)$ at $s=1$; but for $\sigma>1$ the product is
+$\prod_p(1-p^{-\sigma})^{-1}(1-\chi(p)p^{-\sigma})^{-1}
+(1-\bar\chi(p)p^{-\sigma})^{-1}\ge1$ (the last two factors give
+$|1-\chi(p)p^{-\sigma}|^{-2}\ge1$), while at $\sigma\to1^+$ it is
+$O((\sigma-1)^{-1})\cdot O((\sigma-1)^2)=O(\sigma-1)\to0$.  So
+$L(1,\chi)\ne0$ in all cases.
+
+\emph{Step 2: no zeros at $1+it$, $t\ne0$.}  Consider the product over
+all characters modulo $q$,
+\[
+  F(s)=\prod_{\chi}L(s,\chi) .
+\]
+For $\operatorname{Re}s>1$, by the Euler products,
+\[
+  \log F(s)=\sum_{\chi}\sum_{p}\sum_{k\ge1}
+  \frac{\chi(p)^k}{k\,p^{ks}}
+  =\varphi(q)\sum_{\substack{p,\ k\ge1\\ p^k\equiv1\ (\mathrm{mod}\ q)}}
+  \frac{1}{k\,p^{ks}},
+\]
+by Proposition~\ref{prop:orthogonality}(2) applied to $n=p^k$ and
+$m=1$: the inner sum over $\chi$ is $\varphi(q)$ if $p^k\equiv1$ and
+$0$ otherwise.  Every term of the last sum is real and positive, so
+\[
+  |F(\sigma+it)|\ \ge\ 1\qquad(\sigma>1,\ t\in\R).
+  \tag{9.1}
+\]
+By Proposition~\ref{prop:L-continuation}, $F$ is holomorphic on
+$\operatorname{Re}s>0$ except for a simple pole at $s=1$ (from the
+principal character; the other factors are regular at $1$ by Step~1).
+
+Suppose that $L(1+it_0,\chi_1)=0$ for some character $\chi_1$ and some
+$t_0\ne0$.  Then $F(1+it_0)=0$, on the other hand $F$ has a simple
+pole at $1$, and $F$ is holomorphic near $1+2it_0$.  Hence, as
+$\sigma\to1^+$,
+\[
+  |F(\sigma)|^3=O\bigl((\sigma-1)^{-3}\bigr),\quad
+  |F(\sigma+it_0)|^4=O\bigl((\sigma-1)^{4}\bigr),\quad
+  |F(\sigma+2it_0)|=O(1),
+\]
+so the product $|F(\sigma)|^3|F(\sigma+it_0)|^4|F(\sigma+2it_0)|$
+is $O(\sigma-1)\to0$.  But by (9.1) each of the three factors is
+$\ge1$, so the product is $\ge1$ --- a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:L-log-deriv}
+For $\chi$ modulo $q$ the function $s\mapsto-L'(s,\chi)/L(s,\chi)$ is
+holomorphic on an open set containing
+$\{\operatorname{Re}s\ge1\}\setminus\{1\}$: for $\chi\ne\chi_0$ it is
+holomorphic on $\operatorname{Re}s\ge1$; for $\chi=\chi_0$ it has a
+simple pole at $1$ with residue $1$ and no other singularity on
+$\operatorname{Re}s\ge1$.
+\end{corollary}
+
+\begin{proof}
+$L(s,\chi)$ is holomorphic on $\operatorname{Re}s>0$ and, by
+Theorem~\ref{thm:L-nonvanishing} and
+Proposition~\ref{prop:L-continuation}, non-zero on
+$\operatorname{Re}s\ge1$ (for $\chi\ne\chi_0$), respectively non-zero
+off $s=1$ with a simple pole at $1$ (for $\chi=\chi_0$).
+\end{proof}
+
+\subsection{The Prime Number Theorem in arithmetic progressions}
+
+\begin{theorem}[PNT in arithmetic progressions]\label{thm:pnt-ap}
+Let $q\ge1$ and $\gcd(a,q)=1$.  Then, as $x\to\infty$,
+\[
+  \psi(x;q,a):=\sum_{\substack{n\le x\\ n\equiv a\ (\mathrm{mod}\ q)}}
+  \Lambda(n)\;\sim\;\frac{x}{\varphi(q)},
+\]
+\[
+  \pi(x;q,a):=\#\{p\le x:\ p\equiv a\ (\mathrm{mod}\ q)\}
+  \;\sim\;\frac{1}{\varphi(q)}\,\frac{x}{\log x}.
+\]
+\end{theorem}
+
+\begin{proof}
+For a character $\chi$ modulo $q$ put
+\[
+  \psi(x,\chi)=\sum_{n\le x}\Lambda(n)\chi(n).
+\]
+By Corollary~\ref{cor:expansion} with $f=\Lambda$,
+\[
+  \psi(x;q,a)=\frac1{\varphi(q)}\sum_{\chi}\bar\chi(a)\,\psi(x,\chi).
+  \tag{9.2}
+\]
+
+\emph{The principal character.}  By Corollary~\ref{cor:L-log-deriv}
+applied to $\chi_0$,
+\[
+  -\frac{L'(s,\chi_0)}{L(s,\chi_0)}=\frac1{s-1}+h_0(s)
+\]
+with $h_0$ holomorphic near $\operatorname{Re}s\ge1$, and
+\[
+  -\frac{L'(s,\chi_0)}{L(s,\chi_0)}=\sum_{n\ge1}\frac{\Lambda(n)
+  \chi_0(n)}{n^s}\qquad(\operatorname{Re}s>1),
+\]
+by the same computation as Theorem~\ref{thm:log-derivative} (the
+Euler product of $L(s,\chi_0)$ gives the series of
+$\Lambda(n)\chi_0(n)$).  Repeating Steps 1--4 of the proof of
+Theorem~\ref{thm:pnt} with $\psi(x,\chi_0)$ in place of $\psi(x)$
+gives
+\[
+  \psi(x,\chi_0)\sim x .
+  \tag{9.3}
+\]
+(Equivalently, $\psi(x,\chi_0)=\psi(x)+O(\log x)\sim x$ by
+Theorem~\ref{thm:pnt}: the integers coprime to $q$ remove only the
+prime powers $p^k\le x$ with $p\mid q$, and there are $O(\log x)$ of
+them.)
+
+\emph{Non-principal characters.}  Let $\chi\ne\chi_0$.  By
+Corollary~\ref{cor:L-log-deriv},
+\[
+  -\frac{L'(s,\chi)}{L(s,\chi)}=\sum_{n\ge1}\frac{\Lambda(n)\chi(n)}{n^s}
+  \qquad(\operatorname{Re}s>1)
+\]
+extends holomorphically to a neighbourhood of
+$\{\operatorname{Re}s\ge1\}$.  Moreover
+\[
+  \sum_{n\ge1}\frac{\Lambda(n)\chi(n)}{n^s}
+  =s\int_1^\infty\psi(x,\chi)\,x^{-s-1}\,\dd x
+  \qquad(\operatorname{Re}s>1),
+\]
+by the argument of Theorem~\ref{thm:mellin}, and
+$|\psi(x,\chi)|\le\psi(x)\le(\log4+4)x$ by
+Corollary~\ref{cor:psi-bounds}.  Hence $g(t):=\psi(e^t,\chi)e^{-t}$ is
+bounded, and its Laplace transform
+\[
+  F(z)=\int_0^\infty g(t)e^{-zt}\,\dd t
+      =-\frac{L'(z+1,\chi)}{(z+1)\,L(z+1,\chi)}
+\]
+extends holomorphically to a neighbourhood of
+$\{\operatorname{Re}z\ge0\}$.  Newman's theorem
+(Theorem~\ref{thm:newman}) gives the convergence of
+$\int_0^\infty g$, i.e.\ of
+\[
+  \int_1^\infty\psi(x,\chi)\,x^{-2}\,\dd x
+  =\sum_{n\ge1}\frac{\Lambda(n)\chi(n)}{n},
+\]
+the identity holding by the computation of Theorem~\ref{thm:mellin}
+at $s=2$ written as a Stieltjes sum.  By Abel summation
+(Proposition~\ref{prop:abel}) the convergence of
+$\sum_n\Lambda(n)\chi(n)/n$ implies
+\[
+  \psi(x,\chi)=\sum_{n\le x}\frac{\Lambda(n)\chi(n)}{n}\cdot n
+  =o(x)\qquad(x\to\infty).
+  \tag{9.4}
+\]
+
+\emph{Conclusion.}  Inserting (9.3) and (9.4) into (9.2), and using
+$\chi_0(a)=1$ (as $\gcd(a,q)=1$) and $\sum_{\chi\ne\chi_0}
+\bar\chi(a)\cdot o(x)=o(x)$,
+\[
+  \psi(x;q,a)=\frac1{\varphi(q)}\bigl(x+o(x)\bigr)
+  =\frac{x}{\varphi(q)}+o(x).
+\]
+Finally, the passage from $\psi$ to $\pi$ is the same partial
+summation as in Proposition~\ref{prop:equivalences}.  With
+$\theta(x;q,a)=\sum_{p\le x,\ p\equiv a}\log p$ one has
+$\theta(x;q,a)\sim\psi(x;q,a)\sim x/\varphi(q)$ (the prime powers
+$p^k$ with $k\ge2$ contribute $O(\sqrt x\log^2x)$), and
+Corollary~\ref{cor:theta-pi}, applied to the progression, gives
+\[
+  \pi(x;q,a)=\frac{\theta(x;q,a)}{\log x}
+  +\int_2^x\frac{\theta(t;q,a)}{t\,(\log t)^2}\,\dd t
+  \;\sim\;\frac{x}{\varphi(q)\log x} .
+\]
+\end{proof}
+
+\begin{remark}[What is needed, and what is not]\label{rem:ap-correction}
+The proof above shows exactly which statements about $L(s,\chi)$
+replace the two ingredients of Section~\ref{sec:7}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item for $\chi=\chi_0$: the simple pole at $s=1$ with residue
+        $\varphi(q)/q$, which is the source of the main term
+        $x/\varphi(q)$ (the factor $1/\varphi(q)$ in
+        Theorem~\ref{thm:pnt-ap});
+  \item for $\chi\ne\chi_0$: the non-vanishing of $L(s,\chi)$ on the
+        whole line $\operatorname{Re}s=1$
+        (Theorem~\ref{thm:L-nonvanishing}), and nothing weaker.
+\end{enumerate}
+In particular the classical theorem of Dirichlet,
+$L(1,\chi)\ne0$ for $\chi\ne\chi_0$, is only the case $t=0$ of this
+statement: it suffices for the \emph{infinitude} of primes in the
+progression (it forces $\psi(x,\chi)=o(x)$ only along the real
+direction) but not for the asymptotic formula.  The full
+non-vanishing on the line is due to Hadamard and de la
+Vall\'ee Poussin (1896), the same year as the Prime Number Theorem.
+\end{remark}
+
+\begin{theorem}[Equivalence in AP form]\label{thm:ap-equivalence}
+Let $q\ge1$.  The following are equivalent:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item[(PNT$_q$)] for every $a$ with $\gcd(a,q)=1$,
+        $\psi(x;q,a)\sim x/\varphi(q)$ and
+        $\pi(x;q,a)\sim x/(\varphi(q)\log x)$;
+  \item[(NZ$_q$)] $L(s,\chi)\ne0$ for every character $\chi\ne\chi_0$
+        modulo $q$ and every $s$ with $\operatorname{Re}s=1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(NZ$_q$)$\Rightarrow$(PNT$_q$) is the proof of
+Theorem~\ref{thm:pnt-ap}.
+
+(PNT$_q$)$\Rightarrow$(NZ$_q$): fix $\chi\ne\chi_0$.  Multiplying
+Corollary~\ref{cor:expansion} by $\chi(a)$ and summing over the
+$\varphi(q)$ units $a$ modulo $q$ gives, by orthogonality
+(Proposition~\ref{prop:orthogonality}(1)),
+\[
+  \psi(x,\chi)=\sum_{\gcd(a,q)=1}\chi(a)\,\psi(x;q,a).
+\]
+By (PNT$_q$),
+\[
+  \psi(x,\chi)=\sum_{\gcd(a,q)=1}\chi(a)
+  \Bigl(\frac{x}{\varphi(q)}+o(x)\Bigr)=o(x),
+\]
+because $\sum_a\chi(a)=0$ by
+Proposition~\ref{prop:orthogonality}(3).
+Repeating the integration-by-parts argument of
+Theorem~\ref{thm:pnt-implies-nz} with $r(x)=\psi(x,\chi)$ shows that
+\[
+  -\frac{L'(s,\chi)}{L(s,\chi)}=\sum_{n\ge1}\frac{\Lambda(n)\chi(n)}{n^s}
+\]
+extends holomorphically to $\operatorname{Re}s>0$.  A zero of
+$L(\cdot,\chi)$ on $\operatorname{Re}s=1$ would be a pole of this
+logarithmic derivative, so no such zero exists.
+\end{proof}
+
+\begin{remark}[The case $q=1$]\label{rem:q1}
+For $q=1$ there is only the principal character and
+$\psi(x;1,1)=\psi(x)$; Theorem~\ref{thm:pnt-ap} is then
+Theorem~\ref{thm:pnt}.  For $q\ge2$ the characters contain
+genuinely new information: the elementary bound
+$\psi(x;q,a)\le\psi(x)$ does not see the factor $1/\varphi(q)$.
+\end{remark}
+
+Lean: \texttt{PNT/Dirichlet.lean} restates the two theorems of
+Mathlib that this section uses.  The non-vanishing of
+Theorem~\ref{thm:L-nonvanishing} is
+\leanref{PNTNotes.S9.LFunction_ne_zero_of_re_eq_one} and
+\leanref{PNTNotes.S9.LFunction_ne_zero_of_one_le_re}; Dirichlet's
+theorem on primes in arithmetic progressions is
+\leanref{PNTNotes.S9.infinite_primes_in_AP}.  The Dirichlet characters
+and their $L$-functions themselves are in Mathlib, in the files
+\texttt{DirichletCharacter} and \texttt{LSeries} of
+\texttt{Mathlib/NumberTheory}.  The asymptotic formula of
+Theorem~\ref{thm:pnt-ap} is not formalised.

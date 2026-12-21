@@ -42,17 +42,20 @@ none of this; they prove only the qualitative statement.
 
 \subsection*{Primes in arithmetic progressions}
 
-The same method, with the Dirichlet $L$-functions
-$L(s,\chi)=\sum_n\chi(n)n^{-s}$ in place of $\zeta$, proves the Prime
-Number Theorem for arithmetic progressions: for $\gcd(a,q)=1$,
+Section~\ref{sec:9} proves the Prime Number Theorem in arithmetic
+progressions: for $\gcd(a,q)=1$,
 \[
   \pi(x;q,a)=\#\{p\le x:\ p\equiv a\ (\mathrm{mod}\ q)\}
   \sim\frac1{\varphi(q)}\frac{x}{\log x}
   \qquad(x\to\infty).
 \]
-The role of (NZ) is played by the non-vanishing
-$L(1,\chi)\ne0$ for non-principal Dirichlet characters $\chi$; the
-equivalence of Section~\ref{sec:7} has an exact analogue.
+Two corrections to the naive analogy with Section~\ref{sec:7}: the
+non-vanishing hypothesis is not $L(1,\chi)\ne0$ (Dirichlet's theorem,
+which suffices only for the infinitude of the primes in the
+progression) but $L(s,\chi)\ne0$ for every $s$ with
+$\operatorname{Re}s=1$; and the principal character contributes a
+simple pole, which is where the factor $1/\varphi(q)$ comes from.
+See Theorem~\ref{thm:ap-equivalence}.
 
 \subsection*{The status of the Lean files}
 
