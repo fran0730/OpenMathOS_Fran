@@ -1,58 +1,26 @@
-# Galois theory, up to the fundamental theorem for infinite extensions
+# Mathematics notes with Lean 4 checks
 
-Notes (LaTeX) and a Lean 4 formalisation: field extensions, splitting
-fields, normal and separable extensions, Artin's theorem, the finite Galois
-correspondence, the Krull topology, and the fundamental theorem of infinite
-Galois theory.
+Two self-contained projects.  Each folder has a `README.md` stating the
+goal and the theorem to be proved, LaTeX notes in `notes/`, and Lean 4
+files in `lean/` checking the statements against Mathlib.
 
-## Layout
+| folder | subject | main theorem |
+|--------|---------|--------------|
+| `galois-theory/` | Galois theory | the infinite Galois correspondence |
+| `prime-number-theory/` | number theory | the Prime Number Theorem |
 
-| path | what |
-|------|------|
-| `notes/main.tex` | the write-up (12 pages); `\input`s the section files |
-| `notes/sections/01-…` … `07-…` | one LaTeX file per section |
-| `lean/Galois/FieldExtensions.lean` | §1, Lean |
-| `lean/Galois/SplittingNormalSeparable.lean` | §2, Lean |
-| `lean/Galois/Artin.lean` | §3, Lean |
-| `lean/Galois/FiniteCorrespondence.lean` | §4, Lean |
-| `lean/Galois/KrullTopology.lean` | §5, Lean |
-| `lean/Galois/FundamentalTheorem.lean` | §6, Lean |
-| `lean/Galois/Examples.lean` | §7, Lean |
-| `lean/Galois.lean` | root file importing all seven |
-| `lean/Tutorial.lean` | a guided tour of Lean 4, using these files as examples |
+## Checking
 
-## The sections
+    ./check.sh          # the 80-column rule, both Lean projects, both PDFs
+    ./tools/watch.sh    # re-check automatically on every change
+    ./tools/linecheck.py
 
-1. Field extensions: degree, the tower law, algebraic elements, minimal
-   polynomials, algebraic closures.
-2. Splitting fields; normal and separable extensions; Galois extensions.
-3. Automorphisms and fixed fields; Dedekind's lemma; Artin's theorem
-   `[K : K^G] = |G|`; `|Gal(K/k)| = [K:k]` for finite Galois `K/k`.
-4. The finite Galois correspondence, with the normal-subgroup dictionary.
-5. Profinite groups and the Krull topology on `Gal(K/k)`.
-6. **The fundamental theorem for infinite extensions**: closed subgroups ↔
-   intermediate fields, openness ↔ finite degree, normality ↔ Galois.
-7. Examples: `C/R`, algebraic closures, finite fields (`Ẑ`), a dense
-   non-closed subgroup, `Gal(Q̄/Q)`.
+A pre-commit hook runs `./check.sh` before every commit.
 
-Every theorem in the notes carries the name of its Lean counterpart.
+## Conventions
 
-## Building
-
-    cd notes && latexmk -pdf main.tex
-
-## Checking the Lean files
-
-On the Open Math OS VM Mathlib is prebuilt and on `LEAN_PATH`, so a single
-section is checked with
-
-    lean lean/Galois/Artin.lean
-
-and all of them at once with
-
-    cd lean
-    for f in Galois/*.lean; do lean -o "${f%.lean}.olean" "$f"; done
-    LEAN_PATH=".:$LEAN_PATH" lean Galois.lean
-
-Elsewhere, use a Lake project on the toolchain of `lean/lean-toolchain`
-with Mathlib required (`lake exe cache get`, then build).
+- Every plain-text file keeps its lines at most 80 columns long.
+  `./tools/linecheck.py` enforces this, and it runs as part of
+  `./check.sh`; `.editorconfig` records the limit for editors.
+- The Lean toolchain is pinned in each `lean/lean-toolchain`
+  (Lean 4.33.1, with Mathlib prebuilt on this machine).

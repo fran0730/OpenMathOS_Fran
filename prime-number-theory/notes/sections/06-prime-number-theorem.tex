@@ -1,0 +1,128 @@
+\section{The Prime Number Theorem}\label{sec:6}
+
+\begin{theorem}[Prime Number Theorem]\label{thm:pnt}
+\[
+  \pi(x)\sim\frac{x}{\log x}\qquad(x\to\infty),
+  \qquad\text{i.e.}\qquad
+  \lim_{x\to\infty}\frac{\pi(x)\log x}{x}=1 .
+\]
+\end{theorem}
+
+The proof occupies the rest of the section.  It goes through $\psi$:
+first $\psi(x)\sim x$ by Newman's theorem, then $\theta(x)\sim x$, and
+finally $\pi(x)\sim x/\log x$ by partial summation
+(Proposition~\ref{prop:partial-summation}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:pnt}]
+\emph{Step 1: a bounded function.}  Put
+\[
+  g(t)=\psi(e^t)\,e^{-t}-1\qquad(t\ge0).
+\]
+By Corollary~\ref{cor:psi-x} there is $C>0$ with $|\psi(x)-x|\le Cx$
+for $x\ge1$, so $|g(t)|\le C$: the function $g$ is bounded.
+
+\emph{Step 2: its Laplace transform.}  For $\operatorname{Re}z>0$, and
+with the substitution $x=e^t$,
+\[
+  F(z)=\int_0^\infty g(t)\,e^{-zt}\,\dd t
+      =\int_1^\infty\psi(x)\,x^{-z-2}\,\dd x-\frac1z
+      =-\frac{\zeta'(z+1)}{(z+1)\,\zeta(z+1)}-\frac1z ,
+\]
+by Theorem~\ref{thm:mellin} applied to $s=z+1$.
+
+\emph{Step 3: analytic continuation.}  By Corollary~\ref{cor:log-deriv}
+the function $-\zeta'/\zeta$ is holomorphic near $\operatorname{Re}s=1$
+except at the simple pole $s=1$, where
+$-\zeta'(s)/\zeta(s)=\frac1{s-1}+h(s)$ with $h$ holomorphic.  Hence
+\[
+  F(z)=\frac1{z+1}\Bigl(\frac1z+h(z+1)\Bigr)-\frac1z
+      =-\frac1{z+1}+\frac{h(z+1)}{z+1}
+\]
+is holomorphic on a neighbourhood of $\{\operatorname{Re}z\ge0\}$ (the
+two poles at $z=0$ cancel).
+
+\emph{Step 4: $\psi(x)\sim x$.}  Newman's theorem
+(Theorem~\ref{thm:newman}) gives the convergence of
+$\int_0^\infty g(t)\,\dd t$.  Since $\psi$ is non-decreasing, for
+$h>0$
+\[
+  \frac{\psi(e^T)}{e^T}\bigl(1-e^{-h}\bigr)
+  \le\int_T^{T+h}\psi(e^t)e^{-t}\,\dd t
+  \le\frac{\psi(e^{T+h})}{e^{T+h}}\bigl(e^{h}-1\bigr),
+\]
+and $\int_T^{T+h}=\int_0^{T+h}-\int_0^T\to0$ as $T\to\infty$ by the
+Cauchy criterion.  Letting first $T\to\infty$ and then $h\to0$ gives
+$\psi(x)/x\to1$.
+
+\emph{Step 5: $\theta(x)\sim x$.}  By
+Corollary~\ref{cor:psi-x}, $\psi(x)-\theta(x)\le C\sqrt x$, so
+$\theta(x)/x=\psi(x)/x+o(1)\to1$.
+
+\emph{Step 6: from $\theta$ to $\pi$.}  By
+Proposition~\ref{prop:partial-summation}, for $x\ge2$,
+\[
+  \frac{\pi(x)\log x}{x}
+  =\frac{\theta(x)}{x}
+   +\frac{\log x}{x}\int_2^x\frac{\theta(t)}{t\,(\log t)^2}\,\dd t .
+\]
+The first term tends to $1$.  For the second, $\theta(t)\le Ct$ gives
+\[
+  \frac{\log x}{x}\int_2^x\frac{\theta(t)}{t(\log t)^2}\,\dd t
+  \le C\log x\int_2^x\frac{\dd t}{(\log t)^2}
+  =O\Bigl(\frac1{\log x}\Bigr)\longrightarrow0,
+\]
+since $\int_2^x\dd t/\log^2t=O(x/\log^2x)$.  Hence
+$\pi(x)\log x/x\to1$.
+\end{proof}
+
+\begin{corollary}[The $n$-th prime]\label{cor:nth-prime}
+If $p_n$ is the $n$-th prime then $p_n\sim n\log n$.
+\end{corollary}
+
+\begin{proof}
+$\pi(p_n)=n$, so by Theorem~\ref{thm:pnt},
+$n\sim p_n/\log p_n$, i.e.\ $p_n\sim n\log p_n$.  Taking logarithms,
+$\log p_n=\log n+\log\log p_n\sim\log n$; substituting gives
+$p_n\sim n\log n$.
+\end{proof}
+
+\begin{remark}[What the proof does not give]\label{rem:error}
+The argument is qualitative: it proves convergence but no error term.
+Quantitative versions (de la Vall\'ee Poussin) give
+$\pi(x)=\operatorname{li}(x)+O(xe^{-c\sqrt{\log x}})$ and follow from a
+zero-free region $\zeta(\sigma+it)\ne0$ for
+$\sigma>1-c/\log|t|$; the Riemann hypothesis would give
+$\pi(x)=\operatorname{li}(x)+O(\sqrt x\log x)$.
+\end{remark}
+
+\section*{Appendix: the Lean files}
+\addcontentsline{toc}{section}{Appendix: the Lean files}
+
+Each section above has a companion file in \texttt{lean/}; the Lean name
+of every statement is printed at the end of the section.  The files are
+checked against Mathlib (Lean~4.33.1) by \texttt{./check.sh}.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  section & Lean file \\
+  \midrule
+  \S1 arithmetic functions & \texttt{lean/PNT/ArithmeticFunctions.lean} \\
+  \S2 Chebyshev's estimates & \texttt{lean/PNT/Chebyshev.lean} \\
+  \S3 the Riemann zeta function & \texttt{lean/PNT/Zeta.lean} \\
+  \S6 the statement of the PNT & \texttt{lean/PNT/Statement.lean} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Sections~\ref{sec:4} and~\ref{sec:5} (the logarithmic derivative, the
+Mellin transform and Newman's theorem) are not formalised: they are the
+analytic heart of the proof, and their Lean statements would need the
+analysis of $-\zeta'/\zeta$ and of the contour integral.
+
+The statement of the Prime Number Theorem itself is formalised in
+\texttt{PNT/Statement.lean} as the proposition
+\leanref{PNTNotes.Statement.PrimeNumberTheorem} together with the
+\emph{sorry}-theorem \leanref{PNTNotes.Statement.prime_number_theorem};
+that is the one admitted proof in the repository and the goal of the
+project.

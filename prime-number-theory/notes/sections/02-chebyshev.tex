@@ -1,0 +1,116 @@
+\section{Chebyshev's estimates}\label{sec:2}
+
+\begin{theorem}[Chebyshev, 1852]\label{thm:chebyshev}
+For every $x\ge0$ and every integer $n\ge1$,
+\[
+  \theta(x)\le(\log 4)\,x,
+  \qquad
+  \theta(n)\ge n\log2-\log(n+1)-2\sqrt n\,\log n .
+\]
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+For $n\ge1$ one has $\theta(n)=\log\lcm(1,\dots,n)$: the exponent of a
+prime $p$ in $\lcm(1,\dots,n)$ is the largest $k$ with $p^k\le n$, and
+$\log\lcm(1,\dots,n)=\sum_{p\le n}\lfloor\log_p n\rfloor\log p
+=\sum_{p^k\le n}\log p=\theta(n)$.
+
+\emph{Lower bound.}  Each binomial coefficient $\binom nk$ divides
+$\lcm(1,\dots,n)$ (induction on $n$ using $k\binom nk=n\binom{n-1}{k-1}$).
+Summing over $k$ gives
+$2^n=\sum_k\binom nk\le(n+1)\lcm(1,\dots,n)$, so
+$\theta(n)\ge n\log2-\log(n+1)$.  The stronger form in the statement
+comes from estimating the contribution of prime powers $p^k$ with
+$k\ge2$ by $2\sqrt n\log n$.
+
+\emph{Upper bound.}  Induction on $n$: from
+$\lcm(1,\dots,n)=\lcm(1,\dots,n-1)\cdot p$ when $n$ is a prime power
+$p^k$ and the two are equal otherwise, and the binomial identity
+$\binom nk\le 4^{n/2}$ together with $2^n\le(n+1)\lcm(1,\dots,n)$
+(applied to $\lfloor n/2\rfloor$), one gets
+$\lcm(1,\dots,n)\le4^n$, i.e.\ $\theta(n)\le n\log4$.  Extending to real
+$x$ uses monotonicity of $\theta$.
+\end{proof}
+
+\begin{corollary}[Chebyshev's theorem for $\psi$]\label{cor:psi-x}
+For $x\ge0$,
+\[
+  (\log2)\,x-\log(x+1)-2\sqrt x\log x\ \le\ \psi(x)\ \le\
+  (\log4+4)\,x ,
+\]
+and $\psi(x)-\theta(x)\le C\sqrt x$ for a constant $C$.  In particular
+$\psi(x)\asymp x$ and $\theta(x)\asymp x$.
+\end{corollary}
+
+\begin{proof}
+The lower bound is $\psi\ge\theta$ and Theorem~\ref{thm:chebyshev}; the
+upper bound is Chebyshev's estimate $\psi(x)\le(\log4+4)x$, proved by
+induction on $\lfloor x\rfloor$ from $\lcm(1,\dots,n)\le4^n$ and the
+identity $\psi(n)=\log\lcm(1,\dots,n)$.  Finally
+$\psi(x)-\theta(x)=\sum_{k\ge2}\theta(x^{1/k})\le\sum_{k\ge2}x^{1/k}\log4
+\le C\sqrt x$ for large $x$.
+\end{proof}
+
+\begin{corollary}[Chebyshev's theorem for $\pi$]\label{cor:pi-x}
+For $x\ge2$,
+\[
+  \frac{x\log2-\log(x+1)-2\sqrt x\log x}{\log x}
+  \ \le\ \pi(x)\ \le\
+  \frac{(\log4)\,x}{\log\sqrt x}+\sqrt x ,
+\]
+and for every $\varepsilon>0$ one has
+$\pi(x)\le(\log4+\varepsilon)\,x/\log x$ for all sufficiently large $x$.
+In particular $\pi(x)\asymp x/\log x$.
+\end{corollary}
+
+\begin{proof}
+The lower bound is Proposition~\ref{prop:partial-summation} applied to
+$\theta$ bounded below, or directly $\pi(x)\log x\ge\theta(x)$ (as
+$\log p\le\log x$ for $p\le x$) combined with
+Theorem~\ref{thm:chebyshev}.  The upper bound is
+Proposition~\ref{prop:partial-summation} with $\theta(t)\le t\log4$; the
+asymptotic form follows by taking $x$ large, so that
+$\log\sqrt x=\tfrac12\log x$ dominates.
+\end{proof}
+
+\begin{corollary}[Euclid]\label{cor:euclid}
+There are infinitely many primes: $\pi(x)\to\infty$ as $x\to\infty$.
+\end{corollary}
+
+\begin{proof}
+The lower bound of Corollary~\ref{cor:pi-x} tends to infinity.
+\end{proof}
+
+\begin{corollary}[Euler]\label{cor:euler}
+The sum of the reciprocals of the primes diverges:
+$\sum_p 1/p=\infty$.
+\end{corollary}
+
+\begin{proof}[Proof sketch]
+From the Euler product of the zeta function
+(Theorem~\ref{thm:euler-product}) at $s=1$: for $\sigma>1$,
+$\log\zeta(\sigma)=\sum_p\sum_{k\ge1}\frac1{k\,p^{k\sigma}}
+\le\sum_p\frac1{p^{\sigma}}+\sum_p\frac1{p^{2\sigma}}\cdot
+\frac{1}{1-p^{-\sigma}}$, and $\log\zeta(\sigma)\to\infty$ as
+$\sigma\to1^+$ because $\zeta(\sigma)\sim1/(\sigma-1)$.  So
+$\sum_p p^{-\sigma}\to\infty$, and letting $\sigma\to1^+$ gives the
+divergence of $\sum_p1/p$.
+\end{proof}
+
+Lean: \texttt{PNT/Chebyshev.lean}.  The two bounds of
+Theorem~\ref{thm:chebyshev} are
+\leanref{PNTNotes.S2.theta_le_log4_mul_x} and
+\leanref{PNTNotes.S2.theta_ge}; the bounds for $\psi$ are
+\leanref{PNTNotes.S2.psi_le_const_mul_self} and
+\leanref{PNTNotes.S2.psi_ge}; the identities
+$\theta(n)=\log n\#$ and $\psi(n)=\log\lcm(1,\dots,n)$ are
+\leanref{PNTNotes.S2.theta_eq_log_primorial} and
+\leanref{PNTNotes.S2.psi_eq_log_lcmUpto}; the inequality
+$2^n\le(n+1)\lcm(1,\dots,n)$ is
+\leanref{PNTNotes.S2.two_pow_le_mul_lcmUpto}; the bounds for $\pi$ are
+\leanref{PNTNotes.S2.pi_ge}, \leanref{PNTNotes.S2.pi_le_log4_mul_div}
+and \leanref{PNTNotes.S2.eventually_primeCounting_le}; the error term
+$\psi-\theta=O(\sqrt x)$ is
+\leanref{PNTNotes.S2.psi_sub_theta_le_mul_sqrt}; Euclid's theorem is
+\leanref{PNTNotes.S2.infinitely_many_primes} and Euler's is
+\leanref{PNTNotes.S2.not_summable_one_div_prime}.

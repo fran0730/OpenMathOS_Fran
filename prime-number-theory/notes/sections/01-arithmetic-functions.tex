@@ -1,0 +1,114 @@
+\section{Arithmetic functions and the von Mangoldt function}\label{sec:1}
+
+\begin{definition}[Arithmetic functions]\label{def:arith}
+An \emph{arithmetic function} is a map $f\colon\N_{\ge1}\to\C$.  Its
+\emph{Dirichlet convolution} with an arithmetic function $g$ is
+\[
+  (f*g)(n)\;=\;\sum_{d\mid n}f(d)\,g(n/d),
+\]
+a sum over the positive divisors of $n$.  The function
+$\varepsilon(1)=1$, $\varepsilon(n)=0$ for $n>1$ is the identity:
+$f*\varepsilon=f$.
+\end{definition}
+
+\begin{proposition}[Möbius inversion]\label{prop:moebius}
+Let $\mu$ be the Möbius function: $\mu(n)=0$ if $n$ is divisible by the
+square of a prime, and $\mu(n)=(-1)^k$ if $n$ is a product of $k$
+distinct primes.  Then $\sum_{d\mid n}\mu(d)=[n=1]$, i.e.\
+$\mu*1=\varepsilon$, and therefore
+\[
+  f=g*1\qquad\Longleftrightarrow\qquad g=f*\mu
+\]
+for all arithmetic functions $f,g$.
+\end{proposition}
+
+\begin{proof}
+Both sides are multiplicative in $n$, so it suffices to check $n=p^k$
+a prime power.  There $\sum_{d\mid p^k}\mu(d)=1-1=0$ for $k\ge1$, which
+gives $\mu*1=\varepsilon$.  Convolving $f=g*1$ with $\mu$ and using
+associativity and commutativity of $*$ gives $f*\mu=g*(1*\mu)=g$, and
+conversely.
+\end{proof}
+
+\begin{definition}[von Mangoldt function]\label{def:vonMangoldt}
+For $n\ge1$ put
+\[
+  \Lambda(n)=
+  \begin{cases}
+    \log p,& n=p^k\ \text{with } p \text{ prime and } k\ge1,\\
+    0,&\text{otherwise.}
+  \end{cases}
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:sum-Lambda}
+For every $n\ge1$,
+\[
+  \sum_{d\mid n}\Lambda(d)=\log n .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $n=\prod_i p_i^{a_i}$.  The divisors of $n$ with $\Lambda(d)\ne0$
+are the $p_i^k$ with $1\le k\le a_i$, so
+\[
+  \sum_{d\mid n}\Lambda(d)
+  =\sum_i\sum_{k=1}^{a_i}\Lambda(p_i^k)
+  =\sum_i a_i\log p_i=\log n. \qedhere
+\]
+\end{proof}
+
+\begin{definition}[Chebyshev functions]\label{def:chebyshev}
+For $x\ge0$ let
+\[
+  \theta(x)=\sum_{p\le x}\log p,\qquad
+  \psi(x)=\sum_{n\le x}\Lambda(n),\qquad
+  \pi(x)=\#\{p\le x:\ p\ \text{prime}\},
+\]
+the sums running over primes $p$ and integers $n\ge1$ respectively.
+\end{definition}
+
+\begin{proposition}\label{prop:psi-theta}
+For $x\ge0$,
+\[
+  \psi(x)=\sum_{k\ge1}\theta\bigl(x^{1/k}\bigr)
+  =\sum_{k\le \log_2 x}\theta\bigl(x^{1/k}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Every $n\le x$ with $\Lambda(n)\ne0$ is a prime power $n=p^k$, and
+$\Lambda(p^k)=\log p=\Lambda(p)$.  Grouping the terms of $\psi(x)$ by
+the exponent $k$ gives
+$\psi(x)=\sum_{k\ge1}\sum_{p\le x^{1/k}}\log p=\sum_{k\ge1}
+\theta(x^{1/k})$.  For $x\ge1$ the terms with $k>\log_2 x$ vanish
+because $x^{1/k}<2$; for $x<1$ both sides are empty sums.
+\end{proof}
+
+\begin{proposition}[Partial summation]\label{prop:partial-summation}
+For $x\ge2$,
+\[
+  \pi(x)=\frac{\theta(x)}{\log x}
+       +\int_2^x\frac{\theta(t)}{t\,(\log t)^2}\,\dd t .
+\]
+\end{proposition}
+
+\begin{proof}
+This is summation by parts for the Stieltjes integral
+$\theta(x)=\int_{2^-}^x\log t\,\dd\pi(t)$: integrating by parts,
+\[
+  \theta(x)=\pi(x)\log x-\int_2^x\pi(t)\,\frac{\dd t}{t},
+\]
+and one more integration by parts on $\int_2^x\pi(t)\,\dd t/t$, using
+that the boundary term at $2$ vanishes, gives the formula.
+\end{proof}
+
+Lean: \texttt{PNT/ArithmeticFunctions.lean}.  The identity
+$\sum_{d\mid n}\Lambda(d)=\log n$ is
+\leanref{PNTNotes.S1.sum_vonMangoldt_divisors}, the value of $\Lambda$
+on primes is \leanref{PNTNotes.S1.vonMangoldt_apply_prime}, the
+definition of $\theta$ as a sum over primes is
+\leanref{PNTNotes.S1.theta_eq_sum_log}, the identity
+$\psi(x)=\sum_k\theta(x^{1/k})$ is
+\leanref{PNTNotes.S1.psi_eq_sum_theta}, and the Möbius function is
+\leanref{PNTNotes.S1.moebius}.

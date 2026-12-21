@@ -1,0 +1,87 @@
+\section{The Riemann zeta function}\label{sec:3}
+
+\begin{definition}\label{def:zeta}
+For $\operatorname{Re}s>1$ the series
+\[
+  \zeta(s)=\sum_{n\ge1}\frac1{n^s}
+\]
+converges absolutely (it is dominated by $\sum n^{-\sigma}$ with
+$\sigma=\operatorname{Re}s>1$) and defines a holomorphic function of
+$s$.
+\end{definition}
+
+\begin{theorem}[Euler product]\label{thm:euler-product}
+For $\operatorname{Re}s>1$,
+\[
+  \zeta(s)=\prod_p\frac1{1-p^{-s}},
+\]
+the product over the primes converging absolutely.
+\end{theorem}
+
+\begin{proof}
+Expanding each factor as a geometric series
+$(1-p^{-s})^{-1}=\sum_{k\ge0}p^{-ks}$ and multiplying out finitely many
+of them, the general term is $n^{-s}$ where $n$ runs over the positive
+integers whose prime factors lie in the chosen finite set; by unique
+factorisation each such $n$ occurs exactly once.  Letting the finite set
+grow gives the result, absolute convergence following from
+$\sum_p\sum_{k\ge1}|p^{-ks}|<\infty$ for $\operatorname{Re}s>1$.
+\end{proof}
+
+\begin{theorem}[Analytic continuation and the pole]\label{thm:continuation}
+$\zeta$ extends to a meromorphic function on $\{\operatorname{Re}s>0\}$
+whose only singularity there is a simple pole at $s=1$ with residue $1$:
+\[
+  (s-1)\,\zeta(s)\longrightarrow1\qquad(s\to1).
+\]
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Integration by parts in the sum $\sum_{n\ge1}n^{-s}$ gives
+\[
+  \zeta(s)=\frac{s}{s-1}-s\int_1^\infty\frac{\{t\}}{t^{s+1}}\,\dd t,
+\]
+where $\{t\}$ is the fractional part; the integral converges for
+$\operatorname{Re}s>0$ and is holomorphic there.  The first term has the
+required pole, and the value of the residue follows.
+\end{proof}
+
+\begin{theorem}[Hadamard--de la Vall\'ee Poussin, 1896]\label{thm:nonvanishing}
+$\zeta(s)\ne0$ for $\operatorname{Re}s=1$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Suppose $\zeta(1+it)=0$ with $t\ne0$.  For $\sigma>1$ the Euler product
+gives, taking logarithms,
+\[
+  \log|\zeta(\sigma+iu)|
+  =-\sum_p\sum_{k\ge1}\frac{\cos(ku\log p)}{k\,p^{k\sigma}}
+  \qquad(u\in\R).
+\]
+The elementary inequality $3+4\cos\varphi+\cos2\varphi=2(1+\cos\varphi)^2
+\ge0$ combined with the displayed formula at $u=0,t,2t$ gives
+\[
+  |\zeta(\sigma)|^3\,|\zeta(\sigma+it)|^4\,|\zeta(\sigma+2it)|\ \ge\ 1
+  \qquad(\sigma>1).
+\]
+As $\sigma\to1^+$ the left side tends to $0$: the first factor grows at
+most like $|\sigma-1|^{-3}$, the second one vanishes like
+$(\sigma-1)^4$ by the assumed zero, and the third factor is bounded
+(by Theorem~\ref{thm:continuation}, as $1+2it\ne1$).  This contradicts
+the inequality.
+\end{proof}
+
+\begin{corollary}\label{cor:log-deriv}
+The function $s\mapsto-\zeta'(s)/\zeta(s)$ is holomorphic on an open
+set containing the line $\operatorname{Re}s=1$: $\zeta$ is holomorphic
+and non-zero there, and has only a simple pole at $s=1$.
+\end{corollary}
+
+Lean: \texttt{PNT/Zeta.lean}.  The Dirichlet series representation is
+\leanref{PNTNotes.S3.zeta_eq_tsum}, the pole with residue one is
+\leanref{PNTNotes.S3.residue_one}, the Euler product is the general
+\leanref{PNTNotes.S3.euler_product}, and holomorphy away from the pole
+is \leanref{PNTNotes.S3.diffAt_zeta}.  The non-vanishing on
+$\operatorname{Re}s=1$ (Theorem~\ref{thm:nonvanishing}) is not in
+Mathlib; it is the analytic input of the Prime Number Theorem and is
+stated in the notes only.

@@ -1,0 +1,33 @@
+% !TEX program = pdflatex
+% The Prime Number Theorem: notes with Lean 4 checks
+% Compile:  latexmk -pdf main.tex
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+
+\title{The Prime Number Theorem\\[2pt]
+  \large from Chebyshev's estimates to the asymptotic law of the primes}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+These are the notes for the project: a self-contained proof of the
+Prime Number Theorem, $\pi(x)\sim x/\log x$ as $x\to\infty$, through
+Chebyshev's estimates, the Riemann zeta function and Newman's analytic
+theorem.  Each section is accompanied by Lean~4 files (Mathlib) under
+\texttt{lean/}; the Lean name of every statement is printed under it.
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/01-arithmetic-functions}
+\input{sections/02-chebyshev}
+\input{sections/03-zeta}
+\input{sections/04-log-derivative}
+\input{sections/05-newman}
+\input{sections/06-prime-number-theorem}
+
+\end{document}

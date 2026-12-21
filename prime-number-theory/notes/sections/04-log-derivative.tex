@@ -1,0 +1,57 @@
+\section{The logarithmic derivative and the Mellin transform}\label{sec:4}
+
+\begin{theorem}\label{thm:log-derivative}
+For $\operatorname{Re}s>1$,
+\[
+  -\frac{\zeta'(s)}{\zeta(s)}\;=\;\sum_{n\ge1}\frac{\Lambda(n)}{n^s},
+\]
+the series converging absolutely.
+\end{theorem}
+
+\begin{proof}
+Take logarithms in the Euler product (Theorem~\ref{thm:euler-product}):
+for $\operatorname{Re}s>1$,
+\[
+  \log\zeta(s)=-\sum_p\log(1-p^{-s})
+  =\sum_p\sum_{k\ge1}\frac{p^{-ks}}{k}.
+\]
+The double series is absolutely and locally uniformly convergent, so it
+may be differentiated termwise:
+\[
+  \frac{\zeta'(s)}{\zeta(s)}
+  =-\sum_p\sum_{k\ge1}(\log p)\,p^{-ks}
+  =-\sum_{n\ge1}\frac{\Lambda(n)}{n^s},
+\]
+because the only $n$ with $\Lambda(n)\ne0$ are the prime powers $n=p^k$
+with $\Lambda(p^k)=\log p$.
+\end{proof}
+
+\begin{theorem}[Mellin transform of $\psi$]\label{thm:mellin}
+For $\operatorname{Re}s>1$,
+\[
+  -\frac{\zeta'(s)}{\zeta(s)}
+  \;=\;s\int_1^\infty\psi(x)\,x^{-s-1}\,\dd x .
+\]
+\end{theorem}
+
+\begin{proof}
+The function $\psi$ is a step function, constant on each interval
+$[n,n+1)$, so
+\[
+  \int_1^\infty\psi(x)\,x^{-s-1}\,\dd x
+  =\sum_{n\ge1}\Lambda(n)\int_n^\infty x^{-s-1}\,\dd x
+  =\frac1s\sum_{n\ge1}\frac{\Lambda(n)}{n^s};
+\]
+the interchange of sum and integral is justified by
+$\sum_n\Lambda(n)\int_n^\infty x^{-\sigma-1}\dd x
+=\frac1\sigma\sum_n\Lambda(n)n^{-\sigma}<\infty$ for
+$\sigma=\operatorname{Re}s>1$.  Theorem~\ref{thm:log-derivative}
+finishes the proof.
+\end{proof}
+
+\begin{remark}\label{rem:unbounded}
+Theorem~\ref{thm:mellin} is the place where the Chebyshev bound
+$\psi(x)\le Cx$ is used: it is exactly what makes the integral
+convergent for $\operatorname{Re}s>1$ and the function
+$-\zeta'(s)/\zeta(s)$ the Mellin transform of $\psi$.
+\end{remark}

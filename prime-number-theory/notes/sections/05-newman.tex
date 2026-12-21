@@ -1,0 +1,52 @@
+\section{Newman's analytic theorem}\label{sec:5}
+
+The Prime Number Theorem is a Tauberian theorem: something about the
+analytic behaviour of a Dirichlet series near $s=1$ forces the
+asymptotic behaviour of its coefficients.  Newman's 1980 proof
+(Amer.\ Math.\ Monthly \textbf{87}, 693--696) uses one complex-analytic
+fact, whose proof is a contour integral.
+
+\begin{theorem}[Newman]\label{thm:newman}
+Let $g\colon[0,\infty)\to\R$ be bounded and locally integrable, and put
+\[
+  F(z)=\int_0^\infty g(t)\,e^{-zt}\,\dd t\qquad(\operatorname{Re}z>0).
+\]
+If $F$ extends holomorphically to an open set containing the closed
+half-plane $\{\operatorname{Re}z\ge0\}$, then the improper integral
+$\int_0^\infty g(t)\,\dd t$ converges, and
+\[
+  \int_0^\infty g(t)\,\dd t=F(0).
+\]
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+For $T>0$ let $G_T(z)=\int_0^Tg(t)e^{-zt}\,\dd t$; it is entire, and
+$G_T(z)\to F(z)$ as $T\to\infty$ uniformly on compact subsets of
+$\{\operatorname{Re}z>0\}$.  Fix $R>1$ and integrate
+\[
+  \frac{G_T(z)}{z}\,e^{zT}\Bigl(1+\frac{z^2}{R^2}\Bigr)
+\]
+around the boundary $\partial B_R$ of the region
+$B_R=\{z:\ |z|\le R,\ \operatorname{Re}z\ge0\}$; the factor
+$1+z^2/R^2$ vanishes at $z=\pm iR$, so the two arcs of $\partial B_R$
+match up.  By Cauchy's theorem the integral is $G_T(0)=\int_0^Tg$
+(as the only pole inside is at $z=0$, with residue $G_T(0)$); on the big
+semicircle $|z|=R$ the integrand is $O(1/R^2)$, so
+\[
+  \int_0^Tg(t)\,\dd t
+  =\frac{1}{2\pi i}\int_{\partial B_R}\frac{F(z)}{z}\,e^{zT}
+  \Bigl(1+\frac{z^2}{R^2}\Bigr)\dd z+o(1)\qquad(R\to\infty).
+\]
+Replacing $G_T$ by $F$ (the difference is small away from $|z|\le R$
+when $T$ is large) and letting $T\to\infty$ with $R=R(T)$ growing
+slowly, the contribution of the imaginary axis tends to $0$ by the
+Riemann--Lebesgue lemma, and the remaining integral tends to $F(0)$.
+Hence $\int_0^Tg\to F(0)$.
+\end{proof}
+
+\begin{remark}\label{rem:newman-hypotheses}
+The hypothesis that $g$ is bounded is what turns the growth condition
+into the decay needed on the great semicircle; in the application $g$ is
+built from $\psi$, which is bounded by Chebyshev's estimate
+(Corollary~\ref{cor:psi-x}).
+\end{remark}
