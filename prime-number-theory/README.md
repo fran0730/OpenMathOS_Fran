@@ -1,11 +1,8 @@
-# The Prime Number Theorem/Open Math OS
+# The Prime Number Theorem.
 
 ## Contenido
 
-El objetivo es ver el Teorema de los números primos (+ Teorema de
-Dirichlet) desde cero. Con su debida formulación. Todo lo escrito de
-aquí en continuación y en el tex es de OpenMathOS. Con su debida
-verificación en Lean.
+Todo lo escrito de aquí en continuación y en el tex es de OpenMathOS.
 
 ## The theorem
 
