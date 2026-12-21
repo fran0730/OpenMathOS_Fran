@@ -1,8 +1,6 @@
-# Mathematics notes with Lean 4 checks
+# Prueba OpenMathOS
 
-Two self-contained projects.  Each folder has a `README.md` stating the
-goal and the theorem to be proved, LaTeX notes in `notes/`, and Lean 4
-files in `lean/` checking the statements against Mathlib.
+El objetivo es poner a prueba el modelo OpenMathOS y ver cómo integrarlo para el trabajo. Comenzamos con un proyecto introductorio a Teoría de Galois. Finalmente, otro proyecto con el Teorema de los Números Primos y el Teorema de Dirichlet. Con la correspondiente verificación en Lean.
 
 | folder | subject | main theorem |
 |--------|---------|--------------|
