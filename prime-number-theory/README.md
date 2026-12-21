@@ -1,11 +1,6 @@
-# The Prime Number Theorem
+# The Prime Number Theorem/Open Math OS
 
-## The goal
-
-A self-contained course on the Prime Number Theorem, with full proofs:
-the number of primes below `x` is asymptotic to `x / log x`, and the
-asymptotic statement is equivalent to the non-vanishing of the Riemann
-zeta function on the line `Re s = 1`.
+## El objetivo es ver el Teorema de los números primos desde cero. Con su debida formulación. Todo lo escrito de aquí en continuación y en el tex es de OpenMathOS. Con su debida verificación en Lean.
 
 ## The theorem
 
