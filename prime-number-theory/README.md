@@ -1,6 +1,8 @@
 # The Prime Number Theorem/Open Math OS
 
-## El objetivo es ver el Teorema de los números primos desde cero. Con su debida formulación. Todo lo escrito de aquí en continuación y en el tex es de OpenMathOS. Con su debida verificación en Lean.
+## Contenido
+
+El objetivo es ver el Teorema de los números primos desde cero. Con su debida formulación. Todo lo escrito de aquí en continuación y en el tex es de OpenMathOS. Con su debida verificación en Lean.
 
 ## The theorem
 
