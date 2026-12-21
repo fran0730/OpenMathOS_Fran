@@ -2,7 +2,7 @@
 
 ## Contenido
 
-El objetivo es ver el Teorema de los números primos desde cero. Con su debida formulación. Todo lo escrito de aquí en continuación y en el tex es de OpenMathOS. Con su debida verificación en Lean.
+El objetivo es ver el Teorema de los números primos (+ Teorema de Dirichlet) desde cero. Con su debida formulación. Todo lo escrito de aquí en continuación y en el tex es de OpenMathOS. Con su debida verificación en Lean.
 
 ## The theorem
 
