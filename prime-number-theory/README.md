@@ -2,7 +2,7 @@
 
 ## Contenido
 
-Todo lo escrito de aquí en continuación y en el tex es de OpenMathOS.
+Todo lo escrito de aquí en adelante y en el tex es de OpenMathOS.
 
 ## The theorem
 
