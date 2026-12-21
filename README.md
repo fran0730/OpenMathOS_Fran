@@ -19,6 +19,7 @@ Galois theory.
 | `lean/Galois/FundamentalTheorem.lean` | §6, Lean |
 | `lean/Galois/Examples.lean` | §7, Lean |
 | `lean/Galois.lean` | root file importing all seven |
+| `lean/Tutorial.lean` | a guided tour of Lean 4, using these files as examples |
 
 ## The sections
 

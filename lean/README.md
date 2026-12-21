@@ -11,9 +11,19 @@ One file per section of the notes, plus a root file importing them all.
 | `Galois/KrullTopology.lean` | §5 the Krull topology |
 | `Galois/FundamentalTheorem.lean` | §6 the infinite Galois correspondence |
 | `Galois/Examples.lean` | §7 examples |
+| `Tutorial.lean` | a guided tour of Lean 4 through these files (start here) |
 
 Each theorem of the notes names its counterpart here, e.g. the fundamental
 theorem itself is `GaloisNotes.S6.infiniteGaloisCorrespondence`.
+
+## Where to start
+
+`Tutorial.lean` is a single commented file introducing Lean 4 from zero:
+propositions as types, tactic mode, definitions and inductive types,
+typeclasses (how `[IsGalois F E]` is found), then three proofs read
+straight out of the Galois files, and four exercises.
+
+    lean lean/Tutorial.lean
 
 ## Checking
 
