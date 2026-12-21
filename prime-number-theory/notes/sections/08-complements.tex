@@ -1,0 +1,72 @@
+\section{Complements and remarks}\label{sec:8}
+
+\subsection*{The shape of the proof}
+
+The argument of the notes factors as follows.
+\[
+  \begin{array}{c}
+    \text{Chebyshev: } \psi(x)\asymp x \quad(\text{so } \psi
+    \text{ is } \Theta(x))\\[2pt]
+    \Downarrow\\[-6pt]
+    \zeta(s)\text{ holomorphic near }\{\operatorname{Re}s=1\}\setminus
+    \{1\}\text{ with a simple pole at }1\\[2pt]
+    \Downarrow\text{ (Newman)}\\[-6pt]
+    \psi(x)\sim x\\[2pt]
+    \Downarrow\text{ (partial summation)}\\[-6pt]
+    \pi(x)\sim x/\log x
+  \end{array}
+\]
+and, in the other direction, the asymptotic formula for $\psi$ alone
+already forces the holomorphic continuation of $-\zeta'/\zeta$ across
+the line $\operatorname{Re}s=1$ (Theorem~\ref{thm:pnt-implies-nz}).
+This is the content of the equivalence Theorem~\ref{thm:equivalence}.
+
+\subsection*{The error term}
+
+The proof of Theorem~\ref{thm:pnt} is qualitative: it gives no rate of
+convergence.  The quantitative form is due to de la Vall\'ee Poussin:
+$\zeta$ has no zeros in the region
+\[
+  \sigma\;\ge\;1-\frac{c}{\log|t|}
+  \qquad(|t|\ge2)
+\]
+for a constant $c>0$, and contour integration then gives
+\[
+  \pi(x)=\operatorname{li}(x)+O\Bigl(x\,e^{-c'\sqrt{\log x}}\Bigr),
+  \qquad \operatorname{li}(x)=\int_2^x\frac{\dd t}{\log t}.
+\]
+The Riemann hypothesis asserts that $\zeta$ has no zeros in
+$\operatorname{Re}s>\frac12$; it would give
+$\pi(x)=\operatorname{li}(x)+O(\sqrt x\log x)$.  The notes contain
+none of this; they prove only the qualitative statement.
+
+\subsection*{Primes in arithmetic progressions}
+
+The same method, with the Dirichlet $L$-functions
+$L(s,\chi)=\sum_n\chi(n)n^{-s}$ in place of $\zeta$, proves the Prime
+Number Theorem for arithmetic progressions: for $\gcd(a,q)=1$,
+\[
+  \pi(x;q,a)=\#\{p\le x:\ p\equiv a\ (\mathrm{mod}\ q)\}
+  \sim\frac1{\varphi(q)}\frac{x}{\log x}
+  \qquad(x\to\infty).
+\]
+The role of (NZ) is played by the non-vanishing
+$L(1,\chi)\ne0$ for non-principal Dirichlet characters $\chi$; the
+equivalence of Section~\ref{sec:7} has an exact analogue.
+
+\subsection*{The status of the Lean files}
+
+The Lean files under \texttt{lean/} check, against Mathlib~4.33.1, the
+definitions and the elementary results of Sections~\ref{sec:1}--\ref{sec:3}:
+the arithmetic functions $\Lambda$ and $\mu$, the Chebyshev bounds for
+$\theta,\psi,\pi$, the Euler product and the pole of $\zeta$ at $1$,
+and the non-vanishing $\zeta(s)\ne0$ for $\operatorname{Re}s\ge1$
+(\leanref{PNTNotes.S3.zeta_ne_zero_of_one_le_re}).
+
+The statements of Section~\ref{sec:7} are recorded in
+\texttt{PNT/Statement.lean} as propositions, with the two implications
+\leanref{PNTNotes.Statement.PNTImpliesNoZeros} and
+\leanref{PNTNotes.Statement.NoZerosImpliesPNT}, and the Prime Number
+Theorem itself is the \texttt{sorry}-theorem
+\leanref{PNTNotes.Statement.prime_number_theorem}.  The proofs of this
+section are not formalised: they are the goal of the project.

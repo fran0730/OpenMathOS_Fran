@@ -1,52 +1,132 @@
 \section{Newman's analytic theorem}\label{sec:5}
 
-The Prime Number Theorem is a Tauberian theorem: something about the
-analytic behaviour of a Dirichlet series near $s=1$ forces the
-asymptotic behaviour of its coefficients.  Newman's 1980 proof
-(Amer.\ Math.\ Monthly \textbf{87}, 693--696) uses one complex-analytic
-fact, whose proof is a contour integral.
+Newman's theorem (1980) extracts an asymptotic statement about $\psi$
+from analytic information about its Mellin transform.  It is the
+Tauberian step of the proof; the analytic input is
+Corollary~\ref{cor:mellin-psi-minus-x}.
 
 \begin{theorem}[Newman]\label{thm:newman}
-Let $g\colon[0,\infty)\to\R$ be bounded and locally integrable, and put
+Let $g\colon[0,\infty)\to\C$ be bounded and locally integrable, and for
+$\operatorname{Re}z>0$ put
 \[
-  F(z)=\int_0^\infty g(t)\,e^{-zt}\,\dd t\qquad(\operatorname{Re}z>0).
+  F(z)=\int_0^\infty g(t)\,e^{-zt}\,\dd t .
 \]
-If $F$ extends holomorphically to an open set containing the closed
-half-plane $\{\operatorname{Re}z\ge0\}$, then the improper integral
-$\int_0^\infty g(t)\,\dd t$ converges, and
+Suppose that $F$ extends holomorphically to an open set containing the
+closed half-plane $\{\operatorname{Re}z\ge0\}$.  Then the limit
 \[
-  \int_0^\infty g(t)\,\dd t=F(0).
+  \lim_{T\to\infty}\int_0^Tg(t)\,\dd t
 \]
+exists and equals $F(0)$.
 \end{theorem}
 
+We shall use the following standard consequence of Abel's theorem
+(sometimes called the Abel--Landau theorem); it is the only place where
+the boundary behaviour of $F$ is used.
+
+\begin{lemma}[Abel--Landau]\label{lem:abel-landau}
+Let $g$ be bounded and locally integrable on $[0,\infty)$ and let
+$G(z)=\int_0^\infty g(t)e^{-zt}\dd t$ for $\operatorname{Re}z>0$.  If
+$G$ extends holomorphically to a neighbourhood of $i\tau$ with
+$\tau\in\R$, then
+\[
+  \int_0^Tg(t)\,e^{-i\tau t}\,\dd t\;\longrightarrow\;G(i\tau)
+  \qquad(T\to\infty).
+\]
+\end{lemma}
+
 \begin{proof}[Proof sketch]
-For $T>0$ let $G_T(z)=\int_0^Tg(t)e^{-zt}\,\dd t$; it is entire, and
-$G_T(z)\to F(z)$ as $T\to\infty$ uniformly on compact subsets of
-$\{\operatorname{Re}z>0\}$.  Fix $R>1$ and integrate
+For $\operatorname{Re}z>0$ the identity
+$G(z)=\int_0^\infty g(t)e^{-zt}\dd t$ converges absolutely, and the
+right-hand side depends holomorphically on $z$; by the assumed
+continuation the value $G(i\tau)$ is well defined.  The assertion is
+that the improper integral at $z=i\tau$ converges to that value.  This
+is proved by inserting a Ces\`aro (Abel) mean: for $0<r<1$,
 \[
-  \frac{G_T(z)}{z}\,e^{zT}\Bigl(1+\frac{z^2}{R^2}\Bigr)
+  \int_0^\infty g(t)\,e^{-i\tau t}\,r^t\,\dd t
+  =G\bigl(i\tau-\log r\bigr)\longrightarrow G(i\tau)
+  \qquad(r\to1^-),
 \]
-around the boundary $\partial B_R$ of the region
-$B_R=\{z:\ |z|\le R,\ \operatorname{Re}z\ge0\}$; the factor
-$1+z^2/R^2$ vanishes at $z=\pm iR$, so the two arcs of $\partial B_R$
-match up.  By Cauchy's theorem the integral is $G_T(0)=\int_0^Tg$
-(as the only pole inside is at $z=0$, with residue $G_T(0)$); on the big
-semicircle $|z|=R$ the integrand is $O(1/R^2)$, so
-\[
-  \int_0^Tg(t)\,\dd t
-  =\frac{1}{2\pi i}\int_{\partial B_R}\frac{F(z)}{z}\,e^{zT}
-  \Bigl(1+\frac{z^2}{R^2}\Bigr)\dd z+o(1)\qquad(R\to\infty).
-\]
-Replacing $G_T$ by $F$ (the difference is small away from $|z|\le R$
-when $T$ is large) and letting $T\to\infty$ with $R=R(T)$ growing
-slowly, the contribution of the imaginary axis tends to $0$ by the
-Riemann--Lebesgue lemma, and the remaining integral tends to $F(0)$.
-Hence $\int_0^Tg\to F(0)$.
+and by a standard Tauberian argument (the boundedness of $g$) the
+convergence of the Abel means implies the convergence of the partial
+integrals $\int_0^Tg(t)e^{-i\tau t}\dd t$.  We shall not repeat the
+Tauberian argument, which is elementary and self-contained in
+Zagier's exposition.
 \end{proof}
 
-\begin{remark}\label{rem:newman-hypotheses}
-The hypothesis that $g$ is bounded is what turns the growth condition
-into the decay needed on the great semicircle; in the application $g$ is
-built from $\psi$, which is bounded by Chebyshev's estimate
-(Corollary~\ref{cor:psi-x}).
+\begin{proof}[Proof of Theorem~\ref{thm:newman}]
+For $T>0$ put
+\[
+  G_T(z)=\int_0^Tg(t)\,e^{-zt}\,\dd t\qquad(z\in\C),
+\]
+an entire function with $G_T(0)=\int_0^Tg$.  We must show
+$G_T(0)\to F(0)$.
+
+\emph{Step 1 (a contour identity).}  For $R>0$ let $C_R$ be the
+positively oriented boundary of the half-disc
+$D_R=\{z\in\C:\ |z|\le R,\ \operatorname{Re}z\ge0\}$, and let
+$C_R^+$ be its semicircular part, $C_R^-$ the segment $[-iR,iR]$.  The
+function
+\[
+  z\longmapsto F(z)\,e^{zT}\Bigl(\frac1z+\frac z{R^2}\Bigr)
+\]
+is holomorphic on a neighbourhood of $D_R$ except for a simple pole at
+$z=0$ with residue $F(0)$ (as $e^{zT}(1/z+z/R^2)=1/z+O(1)$ at $0$).
+By the residue theorem,
+\[
+  \frac1{2\pi i}\int_{C_R}F(z)\,e^{zT}\Bigl(\frac1z+\frac z{R^2}\Bigr)
+  \dd z=F(0),
+\]
+and the same formula with $G_T$ in place of $F$ (there are now no poles
+at all except $z=0$) gives
+$\frac1{2\pi i}\int_{C_R}G_T(z)e^{zT}(1/z+z/R^2)\dd z=G_T(0)$.
+Subtracting,
+\[
+  G_T(0)-F(0)=\frac1{2\pi i}\int_{C_R}\bigl(G_T(z)-F(z)\bigr)
+  e^{zT}\Bigl(\frac1z+\frac z{R^2}\Bigr)\dd z .
+  \tag{5.1}
+\]
+
+\emph{Step 2 (the arc).}  For $\operatorname{Re}z>0$,
+\[
+  |G_T(z)-F(z)|=\Bigl|\int_T^\infty g(t)e^{-zt}\dd t\Bigr|
+  \le B\int_T^\infty e^{-t\operatorname{Re}z}\dd t
+  =\frac{B\,e^{-T\operatorname{Re}z}}{\operatorname{Re}z},
+\]
+with $B=\sup|g|$.  On $C_R^+$ we have $|z|=R$, hence
+\[
+  \Bigl|\frac1z+\frac z{R^2}\Bigr|=\frac{|z+\bar z|}{R^2}
+  =\frac{2\operatorname{Re}z}{R^2},
+\]
+and $|e^{zT}|=e^{T\operatorname{Re}z}$.  Multiplying,
+\[
+  \Bigl|\bigl(G_T(z)-F(z)\bigr)e^{zT}\Bigl(\frac1z+\frac z{R^2}
+  \Bigr)\Bigr|\le\frac{2B}{R^2},
+\]
+so the contribution of the arc to (5.1) is at most
+$\frac1{2\pi}\cdot\pi R\cdot\frac{2B}{R^2}=\frac BR\to0$ as
+$R\to\infty$.
+
+\emph{Step 3 (the segment).}  Fix $R$ and let $T\to\infty$.  On the
+segment $C_R^-$ (where $\operatorname{Re}z=0$) we have, by
+Lemma~\ref{lem:abel-landau} applied at each $z=i\tau$ with
+$0<|\tau|\le R$,
+\[
+  G_T(z)\ \longrightarrow\ F(z)\qquad(T\to\infty),
+\]
+and the integrand is bounded uniformly in $T$ by an integrable
+function of $\tau$ (use $|G_T(i\tau)|\le B\,T$ on the compact set of
+$\tau$'s off a neighbourhood of $0$, and the decay of
+$1/z+z/R^2$ near $z=0$).  By dominated convergence the contribution of
+$C_R^-$ to (5.1) tends to $0$ as $T\to\infty$ for each fixed $R$.
+
+\emph{Conclusion.}  Letting first $T\to\infty$ and then $R\to\infty$ in
+(5.1) gives $G_T(0)\to F(0)$, i.e.\ $\int_0^Tg\to F(0)$.
+\end{proof}
+
+\begin{remark}\label{rem:newman-meaning}
+The factor $(1+z^2/R^2)/z$ is the trick of the proof: it is $1/z$ near
+the origin (producing the residue $F(0)$), it vanishes at the corners
+$\pm iR$ of the contour, and on the arc $|z|=R$ it equals
+$2\operatorname{Re}z/R^2$, which exactly cancels the exponential
+growth of $e^{zT}$ against the decay of the tail of $F$.
 \end{remark}

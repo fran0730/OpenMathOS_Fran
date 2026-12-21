@@ -1,41 +1,121 @@
-\section{Arithmetic functions and the von Mangoldt function}\label{sec:1}
+\section{Arithmetic functions and Dirichlet convolution}\label{sec:1}
 
 \begin{definition}[Arithmetic functions]\label{def:arith}
-An \emph{arithmetic function} is a map $f\colon\N_{\ge1}\to\C$.  Its
-\emph{Dirichlet convolution} with an arithmetic function $g$ is
-\[
-  (f*g)(n)\;=\;\sum_{d\mid n}f(d)\,g(n/d),
-\]
-a sum over the positive divisors of $n$.  The function
-$\varepsilon(1)=1$, $\varepsilon(n)=0$ for $n>1$ is the identity:
-$f*\varepsilon=f$.
+An \emph{arithmetic function} is a map $f\colon\N_{\ge1}\to\C$, where
+$\N_{\ge1}=\{1,2,3,\dots\}$.  We write $1$ for the constant function
+$n\mapsto1$ and $\mathrm{id}$ for $n\mapsto n$.
 \end{definition}
 
-\begin{proposition}[Möbius inversion]\label{prop:moebius}
-Let $\mu$ be the Möbius function: $\mu(n)=0$ if $n$ is divisible by the
-square of a prime, and $\mu(n)=(-1)^k$ if $n$ is a product of $k$
-distinct primes.  Then $\sum_{d\mid n}\mu(d)=[n=1]$, i.e.\
-$\mu*1=\varepsilon$, and therefore
+\begin{definition}[Dirichlet convolution]\label{def:conv}
+For arithmetic functions $f,g$ their \emph{Dirichlet convolution} is
 \[
-  f=g*1\qquad\Longleftrightarrow\qquad g=f*\mu
+  (f*g)(n)\;=\;\sum_{d\mid n}f(d)\,g(n/d),
+  \qquad n\ge1,
 \]
-for all arithmetic functions $f,g$.
+a finite sum over the positive divisors $d$ of $n$.
+\end{definition}
+
+\begin{proposition}\label{prop:ring}
+With pointwise addition and the product $*$, the set
+$\mathcal A$ of arithmetic functions is a commutative ring with identity
+$\varepsilon$, where $\varepsilon(1)=1$ and $\varepsilon(n)=0$ for
+$n>1$.
 \end{proposition}
 
 \begin{proof}
-Both sides are multiplicative in $n$, so it suffices to check $n=p^k$
-a prime power.  There $\sum_{d\mid p^k}\mu(d)=1-1=0$ for $k\ge1$, which
-gives $\mu*1=\varepsilon$.  Convolving $f=g*1$ with $\mu$ and using
-associativity and commutativity of $*$ gives $f*\mu=g*(1*\mu)=g$, and
-conversely.
+Addition is pointwise, so $(\mathcal A,+)$ is an abelian group and
+multiplication distributes over it.  For commutativity of $*$,
+substitute $e=n/d$ in the defining sum:
+$(f*g)(n)=\sum_{e\mid n}f(n/e)g(e)=\sum_{e\mid n}g(e)f(n/e)
+=(g*f)(n)$.  For associativity, both $((f*g)*h)(n)$ and
+$(f*(g*h))(n)$ equal
+\[
+  \sum_{d_1d_2d_3=n}f(d_1)\,g(d_2)\,h(d_3),
+\]
+a sum over the triples of positive integers with product $n$: in
+$(f*g)*h$ one writes $d=d_1d_2$ and $e=d_3$.  Finally
+$(f*\varepsilon)(n)=\sum_{d\mid n}f(d)\varepsilon(n/d)=f(n)$, since
+$\varepsilon(n/d)$ vanishes unless $d=n$.
 \end{proof}
 
-\begin{definition}[von Mangoldt function]\label{def:vonMangoldt}
-For $n\ge1$ put
+\begin{definition}[Multiplicative functions]\label{def:multiplicative}
+An arithmetic function $f$ is \emph{multiplicative} if $f(1)=1$ and
+$f(mn)=f(m)f(n)$ whenever $\gcd(m,n)=1$; it is \emph{completely
+multiplicative} if $f(mn)=f(m)f(n)$ for all $m,n\ge1$.
+\end{definition}
+
+\begin{proposition}\label{prop:conv-multiplicative}
+If $f$ and $g$ are multiplicative, then so is $f*g$.
+\end{proposition}
+
+\begin{proof}
+$(f*g)(1)=f(1)g(1)=1$.  Let $\gcd(m,n)=1$.  Every divisor $d$ of $mn$
+is uniquely $d=d_1d_2$ with $d_1\mid m$, $d_2\mid n$, and then
+$\gcd(d_1,d_2)=1$ and $\gcd(d_1,d_2m/d_1)$... more simply,
+$\gcd(m/d_1,n/d_2)=1$ as well, so multiplicativity of $f$ and $g$
+gives
+\begin{align*}
+  (f*g)(mn)&=\sum_{d_1\mid m}\sum_{d_2\mid n}f(d_1d_2)\,g\!\left(
+  \frac m{d_1}\frac n{d_2}\right)\\
+  &=\sum_{d_1\mid m}f(d_1)g\!\left(\frac m{d_1}\right)
+   \sum_{d_2\mid n}f(d_2)g\!\left(\frac n{d_2}\right)
+  =(f*g)(m)(f*g)(n).\qedhere
+\end{align*}
+\end{proof}
+
+\subsection{The Möbius function}
+
+\begin{definition}\label{def:moebius}
+The \emph{Möbius function} $\mu\colon\N_{\ge1}\to\{-1,0,1\}$ is
+\[
+  \mu(n)=
+  \begin{cases}
+    1,&n=1,\\
+    (-1)^k,&n=p_1\cdots p_k\ \text{a product of $k$ distinct primes},\\
+    0,&p^2\mid n\ \text{for some prime }p .
+  \end{cases}
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:sum-mu}
+$\mu$ is multiplicative and $\sum_{d\mid n}\mu(d)=[n=1]$, i.e.\
+$\mu*1=\varepsilon$.
+\end{proposition}
+
+\begin{proof}
+Multiplicativity is clear from the definition: if $\gcd(m,n)=1$ the
+square-free divisors of $mn$ are the products of a square-free divisor of
+$m$ and one of $n$.  For the sum, use multiplicativity of $\mu$: if
+$n=\prod_{i=1}^k p_i^{a_i}$ then the divisors $d\mid n$ with
+$\mu(d)\ne0$ are the products of subsets of $\{p_1,\dots,p_k\}$, so
+\[
+  \sum_{d\mid n}\mu(d)=\prod_{i=1}^k\bigl(1+\mu(p_i)\bigr)
+  =\prod_{i=1}^k(1-1)=0
+\]
+when $k\ge1$, i.e.\ when $n>1$; for $n=1$ the sum is $\mu(1)=1$.
+\end{proof}
+
+\begin{theorem}[Möbius inversion]\label{thm:moebius-inversion}
+Let $f,g$ be arithmetic functions.  Then
+\[
+  f=g*1\qquad\Longleftrightarrow\qquad g=f*\mu .
+\]
+\end{theorem}
+
+\begin{proof}
+If $f=g*1$, then $f*\mu=g*(1*\mu)=g*\varepsilon=g$ using
+Proposition~\ref{prop:ring} and $\mu*1=\varepsilon$.  Conversely, if
+$g=f*\mu$, then $g*1=f*(\mu*1)=f*\varepsilon=f$.
+\end{proof}
+
+\subsection{The von Mangoldt function}
+
+\begin{definition}\label{def:vonMangoldt}
+The \emph{von Mangoldt function} $\Lambda\colon\N_{\ge1}\to\R$ is
 \[
   \Lambda(n)=
   \begin{cases}
-    \log p,& n=p^k\ \text{with } p \text{ prime and } k\ge1,\\
+    \log p,&n=p^k\ \text{with $p$ prime and }k\ge1,\\
     0,&\text{otherwise.}
   \end{cases}
 \]
@@ -46,61 +126,102 @@ For every $n\ge1$,
 \[
   \sum_{d\mid n}\Lambda(d)=\log n .
 \]
+Equivalently, $\Lambda*1=\log$, and by Möbius inversion
+$\Lambda=\mu*\log$.
 \end{proposition}
 
 \begin{proof}
-Write $n=\prod_i p_i^{a_i}$.  The divisors of $n$ with $\Lambda(d)\ne0$
-are the $p_i^k$ with $1\le k\le a_i$, so
+Write $n=\prod_{i=1}^r p_i^{a_i}$.  A divisor $d$ of $n$ has
+$\Lambda(d)\ne0$ exactly when $d=p_i^k$ with $1\le k\le a_i$, and then
+$\Lambda(p_i^k)=\log p_i$.  Hence
 \[
   \sum_{d\mid n}\Lambda(d)
-  =\sum_i\sum_{k=1}^{a_i}\Lambda(p_i^k)
-  =\sum_i a_i\log p_i=\log n. \qedhere
+  =\sum_{i=1}^r\sum_{k=1}^{a_i}\log p_i
+  =\sum_{i=1}^r a_i\log p_i=\log\prod_{i=1}^r p_i^{a_i}=\log n .
+  \qedhere
 \]
 \end{proof}
 
-\begin{definition}[Chebyshev functions]\label{def:chebyshev}
-For $x\ge0$ let
+\subsection{The Chebyshev functions}
+
+\begin{definition}\label{def:chebyshev}
+For $x\ge0$ define
 \[
-  \theta(x)=\sum_{p\le x}\log p,\qquad
-  \psi(x)=\sum_{n\le x}\Lambda(n),\qquad
+  \theta(x)=\sum_{p\le x}\log p ,\qquad
+  \psi(x)=\sum_{n\le x}\Lambda(n) ,\qquad
   \pi(x)=\#\{p\le x:\ p\ \text{prime}\},
 \]
-the sums running over primes $p$ and integers $n\ge1$ respectively.
+where the first sum runs over primes $p$ and the second over integers
+$n\ge1$.  If $x<2$ all three sums are empty.
 \end{definition}
 
 \begin{proposition}\label{prop:psi-theta}
 For $x\ge0$,
 \[
   \psi(x)=\sum_{k\ge1}\theta\bigl(x^{1/k}\bigr)
-  =\sum_{k\le \log_2 x}\theta\bigl(x^{1/k}\bigr).
+  =\sum_{1\le k\le\log_2 x}\theta\bigl(x^{1/k}\bigr),
 \]
+a finite sum; the terms with $k>\log_2 x$ vanish.
 \end{proposition}
 
 \begin{proof}
-Every $n\le x$ with $\Lambda(n)\ne0$ is a prime power $n=p^k$, and
-$\Lambda(p^k)=\log p=\Lambda(p)$.  Grouping the terms of $\psi(x)$ by
-the exponent $k$ gives
-$\psi(x)=\sum_{k\ge1}\sum_{p\le x^{1/k}}\log p=\sum_{k\ge1}
-\theta(x^{1/k})$.  For $x\ge1$ the terms with $k>\log_2 x$ vanish
-because $x^{1/k}<2$; for $x<1$ both sides are empty sums.
+The integers $n\le x$ with $\Lambda(n)\ne0$ are the prime powers
+$n=p^k$ with $p^k\le x$.  Grouping by $k$,
+\[
+  \psi(x)=\sum_{k\ge1}\sum_{\substack{p\ \mathrm{prime}\\ p^k\le x}}
+  \log p=\sum_{k\ge1}\theta\bigl(x^{1/k}\bigr),
+\]
+because $p^k\le x$ is $p\le x^{1/k}$ for $x>0$.  If $k>\log_2x$ then
+$x^{1/k}<2$ and $\theta(x^{1/k})=0$.
 \end{proof}
 
-\begin{proposition}[Partial summation]\label{prop:partial-summation}
-For $x\ge2$,
+\begin{proposition}[Abel summation]\label{prop:abel}
+Let $a_1,a_2,\dots\in\C$, put $A(x)=\sum_{n\le x}a_n$, and let
+$1\le y<x$ and $f\in C^1([y,x])$.  Then
 \[
-  \pi(x)=\frac{\theta(x)}{\log x}
-       +\int_2^x\frac{\theta(t)}{t\,(\log t)^2}\,\dd t .
+  \sum_{y<n\le x}a_nf(n)
+  =A(x)f(x)-A(y)f(y)-\int_y^xA(t)f'(t)\,\dd t .
 \]
 \end{proposition}
 
 \begin{proof}
-This is summation by parts for the Stieltjes integral
-$\theta(x)=\int_{2^-}^x\log t\,\dd\pi(t)$: integrating by parts,
+Write $A(t)=0$ for $t<1$.  Then $a_n=A(n)-A(n-1)$ and summation by
+parts gives, for integers $N<M$,
 \[
-  \theta(x)=\pi(x)\log x-\int_2^x\pi(t)\,\frac{\dd t}{t},
+  \sum_{n=N+1}^M\bigl(A(n)-A(n-1)\bigr)f(n)
+  =A(M)f(M)-A(N)f(N)
+   -\sum_{n=N}^{M-1}A(n)\bigl(f(n+1)-f(n)\bigr).
 \]
-and one more integration by parts on $\int_2^x\pi(t)\,\dd t/t$, using
-that the boundary term at $2$ vanishes, gives the formula.
+The sum equals $\sum_{n=N}^{M-1}\int_n^{n+1}A(t)f'(t)\,\dd t
+=\int_N^M A(t)f'(t)\,\dd t$ because $A$ is constant on each interval
+$[n,n+1)$.  Taking $N=\lfloor y\rfloor$, $M=\lfloor x\rfloor$ and
+absorbing the two end intervals into the boundary terms (on which $A$ is
+constant, so the two formulas agree there) gives the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:theta-pi}
+For $x\ge2$,
+\[
+  \theta(x)=\pi(x)\log x-\int_2^x\frac{\pi(t)}{t}\,\dd t,
+  \qquad
+  \pi(x)=\frac{\theta(x)}{\log x}
+        +\int_2^x\frac{\theta(t)}{t\,(\log t)^2}\,\dd t .
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:abel} on $[2,x]$ with $a_n=1$ if $n$ is
+prime and $a_n=0$ otherwise (so $A=\pi$), and $f(t)=\log t$.  The
+left side is $\theta(x)-\log2$ and the right side is
+$\pi(x)\log x-\log2-\int_2^x\pi(t)\,\dd t/t$; the terms $\log2$ cancel.
+
+For the second formula apply the same proposition to the same interval
+with $a_n=\log p$ if $n=p$ is prime and $a_n=0$ otherwise (so now
+$A=\theta$) and $f(t)=1/\log t$, whose derivative is
+$-1/(t(\log t)^2)$.  The left side is $\pi(x)-1$ and the right side is
+$\theta(x)/\log x-\theta(2)/\log2+\int_2^x\theta(t)\,\dd t/(t\log^2t)
+=\theta(x)/\log x-1+\int_2^x\theta(t)\,\dd t/(t\log^2t)$, because
+$\theta(2)=\log2$.  Again the constants cancel.
 \end{proof}
 
 Lean: \texttt{PNT/ArithmeticFunctions.lean}.  The identity

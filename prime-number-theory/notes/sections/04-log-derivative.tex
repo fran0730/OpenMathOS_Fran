@@ -1,29 +1,35 @@
 \section{The logarithmic derivative and the Mellin transform}\label{sec:4}
 
-\begin{theorem}\label{thm:log-derivative}
+\begin{theorem}[Dirichlet series of $-\zeta'/\zeta$]\label{thm:log-derivative}
 For $\operatorname{Re}s>1$,
 \[
   -\frac{\zeta'(s)}{\zeta(s)}\;=\;\sum_{n\ge1}\frac{\Lambda(n)}{n^s},
 \]
-the series converging absolutely.
+the series converging absolutely and locally uniformly.
 \end{theorem}
 
 \begin{proof}
-Take logarithms in the Euler product (Theorem~\ref{thm:euler-product}):
-for $\operatorname{Re}s>1$,
+On $\{\operatorname{Re}s>1\}$ we have $\zeta(s)\ne0$ and the Euler
+product (Theorem~\ref{thm:euler-product}) converges locally uniformly.
+Taking logarithms and expanding each factor,
 \[
   \log\zeta(s)=-\sum_p\log(1-p^{-s})
-  =\sum_p\sum_{k\ge1}\frac{p^{-ks}}{k}.
+  =\sum_p\sum_{k\ge1}\frac{p^{-ks}}{k},
 \]
-The double series is absolutely and locally uniformly convergent, so it
-may be differentiated termwise:
+absolutely and locally uniformly: for $\operatorname{Re}s\ge\sigma_0>1$
+the double series is dominated by the convergent series
+$\sum_p\sum_kp^{-k\sigma_0}/k\le\sum_n n^{-\sigma_0}$.  A
+locally uniformly convergent series of holomorphic functions may be
+differentiated term by term, so
 \[
   \frac{\zeta'(s)}{\zeta(s)}
   =-\sum_p\sum_{k\ge1}(\log p)\,p^{-ks}
   =-\sum_{n\ge1}\frac{\Lambda(n)}{n^s},
 \]
-because the only $n$ with $\Lambda(n)\ne0$ are the prime powers $n=p^k$
-with $\Lambda(p^k)=\log p$.
+because the integers $n$ with $\Lambda(n)\ne0$ are the prime powers
+$n=p^k$, with $\Lambda(p^k)=\log p$.  Absolute convergence follows from
+$\sum_n|\Lambda(n)n^{-s}|=\sum_n\Lambda(n)n^{-\sigma}
+\le\sum_n(\log n)n^{-\sigma}<\infty$.
 \end{proof}
 
 \begin{theorem}[Mellin transform of $\psi$]\label{thm:mellin}
@@ -35,23 +41,47 @@ For $\operatorname{Re}s>1$,
 \end{theorem}
 
 \begin{proof}
-The function $\psi$ is a step function, constant on each interval
-$[n,n+1)$, so
+$\psi$ is a step function, $\psi(x)=\sum_{n\le x}\Lambda(n)$ with
+$\Lambda\ge0$, so by monotone convergence
 \[
   \int_1^\infty\psi(x)\,x^{-s-1}\,\dd x
   =\sum_{n\ge1}\Lambda(n)\int_n^\infty x^{-s-1}\,\dd x
-  =\frac1s\sum_{n\ge1}\frac{\Lambda(n)}{n^s};
+  =\sum_{n\ge1}\Lambda(n)\,\frac{n^{-s}}{s}
+  =\frac1s\sum_{n\ge1}\frac{\Lambda(n)}{n^s},
 \]
-the interchange of sum and integral is justified by
-$\sum_n\Lambda(n)\int_n^\infty x^{-\sigma-1}\dd x
-=\frac1\sigma\sum_n\Lambda(n)n^{-\sigma}<\infty$ for
-$\sigma=\operatorname{Re}s>1$.  Theorem~\ref{thm:log-derivative}
-finishes the proof.
+and the last series is $-\zeta'(s)/\zeta(s)$ by
+Theorem~\ref{thm:log-derivative}.  (The integrals converge because
+$\operatorname{Re}s>1$, and the sum is absolutely convergent by the
+same bound as above.)
 \end{proof}
 
-\begin{remark}\label{rem:unbounded}
-Theorem~\ref{thm:mellin} is the place where the Chebyshev bound
-$\psi(x)\le Cx$ is used: it is exactly what makes the integral
-convergent for $\operatorname{Re}s>1$ and the function
-$-\zeta'(s)/\zeta(s)$ the Mellin transform of $\psi$.
+\begin{corollary}\label{cor:mellin-psi-minus-x}
+For $\operatorname{Re}s>1$,
+\[
+  s\int_1^\infty\bigl(\psi(x)-x\bigr)\,x^{-s-1}\,\dd x
+  \;=\;-\frac{\zeta'(s)}{\zeta(s)}-\frac{s}{s-1}.
+\]
+\end{corollary}
+
+\begin{proof}
+$\int_1^\infty x\,x^{-s-1}\dd x=\int_1^\infty x^{-s}\dd x=1/(s-1)$
+for $\operatorname{Re}s>1$, so the corollary is
+Theorem~\ref{thm:mellin} minus $s/(s-1)$.
+\end{proof}
+
+\begin{remark}\label{rem:why-psi}
+Corollary~\ref{cor:mellin-psi-minus-x} is the precise statement that the
+Chebyshev function $\psi$ is the ``Dirichlet series coefficient
+function'' of $-\zeta'/\zeta$: the analytic behaviour of
+$-\zeta'/\zeta$ near the line $\operatorname{Re}s=1$ is the Mellin
+transform of $\psi(x)-x$.  This is the bridge used in
+Section~\ref{sec:7}: the Prime Number Theorem is exactly the statement
+that this transform has no singularity on $\operatorname{Re}s=1$ except
+at $s=1$.
 \end{remark}
+
+Lean: the Dirichlet-series identity of
+Theorem~\ref{thm:log-derivative} is the formal statement that Mathlib
+proves as the convolution identity $\Lambda*1=\log$; see
+\leanref{PNTNotes.S1.sum_vonMangoldt_divisors}.  The Mellin transform
+is not formalised.

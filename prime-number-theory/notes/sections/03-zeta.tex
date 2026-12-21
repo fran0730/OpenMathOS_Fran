@@ -1,87 +1,169 @@
 \section{The Riemann zeta function}\label{sec:3}
 
 \begin{definition}\label{def:zeta}
-For $\operatorname{Re}s>1$ the series
+For $\operatorname{Re}s>1$ put
 \[
-  \zeta(s)=\sum_{n\ge1}\frac1{n^s}
+  \zeta(s)=\sum_{n\ge1}\frac1{n^s},
+  \qquad\text{where } n^s=e^{s\log n}.
 \]
-converges absolutely (it is dominated by $\sum n^{-\sigma}$ with
-$\sigma=\operatorname{Re}s>1$) and defines a holomorphic function of
-$s$.
 \end{definition}
+
+\begin{proposition}\label{prop:zeta-holomorphic}
+The series defining $\zeta$ converges absolutely for
+$\operatorname{Re}s>1$ and uniformly on compact subsets of that
+half-plane; in particular $\zeta$ is holomorphic on
+$\{\operatorname{Re}s>1\}$.
+\end{proposition}
+
+\begin{proof}
+If $\sigma=\operatorname{Re}s>1$ then $|n^{-s}|=n^{-\sigma}$, and
+$\sum_{n\ge1}n^{-\sigma}<\infty$ because for $\sigma>1$
+\[
+  \sum_{n\ge1}n^{-\sigma}\le1+\int_1^\infty t^{-\sigma}\,\dd t
+  =1+\frac1{\sigma-1}.
+\]
+If $K$ is a compact subset of $\{\operatorname{Re}s>1\}$ there is
+$\sigma_0>1$ with $\operatorname{Re}s\ge\sigma_0$ on $K$, so the series
+is dominated by the convergent series $\sum n^{-\sigma_0}$.  By the
+Weierstrass theorem a series of holomorphic functions converging
+uniformly on compacta is holomorphic.
+\end{proof}
 
 \begin{theorem}[Euler product]\label{thm:euler-product}
 For $\operatorname{Re}s>1$,
 \[
   \zeta(s)=\prod_p\frac1{1-p^{-s}},
 \]
-the product over the primes converging absolutely.
+the product over all primes converging absolutely, i.e.\
+$\sum_p|p^{-s}|<\infty$.
 \end{theorem}
 
 \begin{proof}
-Expanding each factor as a geometric series
-$(1-p^{-s})^{-1}=\sum_{k\ge0}p^{-ks}$ and multiplying out finitely many
-of them, the general term is $n^{-s}$ where $n$ runs over the positive
-integers whose prime factors lie in the chosen finite set; by unique
-factorisation each such $n$ occurs exactly once.  Letting the finite set
-grow gives the result, absolute convergence following from
-$\sum_p\sum_{k\ge1}|p^{-ks}|<\infty$ for $\operatorname{Re}s>1$.
+For a finite set $S$ of primes,
+$\prod_{p\in S}(1-p^{-s})^{-1}=\sum_{n\in\mathcal N_S}n^{-s}$ where
+$\mathcal N_S$ is the set of positive integers all of whose prime
+factors lie in $S$ (expand the geometric series; the product is
+absolutely convergent since $\sum_{k\ge1}|p^{-ks}|<\infty$).  Letting
+$S$ increase to the set of all primes, the sets $\mathcal N_S$ exhaust
+$\N_{\ge1}$ and the sums converge to $\zeta(s)$ by absolute
+convergence.  Moreover $\sum_p|p^{-s}|=\sum_pp^{-\sigma}\le
+\sum_{n\ge2}n^{-\sigma}<\infty$, so the infinite product converges
+absolutely.
 \end{proof}
 
-\begin{theorem}[Analytic continuation and the pole]\label{thm:continuation}
-$\zeta$ extends to a meromorphic function on $\{\operatorname{Re}s>0\}$
-whose only singularity there is a simple pole at $s=1$ with residue $1$:
+\begin{theorem}[Analytic continuation]\label{thm:continuation}
+$\zeta$ extends to a holomorphic function on
+$\{\operatorname{Re}s>0\}\setminus\{1\}$, and
 \[
-  (s-1)\,\zeta(s)\longrightarrow1\qquad(s\to1).
+  \zeta(s)=\frac1{s-1}+H(s)
+\]
+where $H$ extends holomorphically to $\{\operatorname{Re}s>0\}$.  In
+particular $\zeta$ has a simple pole at $s=1$ with residue
+\[
+  \lim_{s\to1}(s-1)\,\zeta(s)=1 .
 \]
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-Integration by parts in the sum $\sum_{n\ge1}n^{-s}$ gives
+\begin{proof}
+For $\operatorname{Re}s>1$ we have $\frac1{s-1}=\int_1^\infty t^{-s}
+\,\dd t$ and $\zeta(s)=\sum_{n\ge1}n^{-s}
+=\sum_{n\ge1}\int_n^{n+1}n^{-s}\,\dd t$, hence
 \[
-  \zeta(s)=\frac{s}{s-1}-s\int_1^\infty\frac{\{t\}}{t^{s+1}}\,\dd t,
+  \zeta(s)-\frac1{s-1}
+  =\sum_{n\ge1}\Bigl(n^{-s}-\int_n^{n+1}t^{-s}\,\dd t\Bigr).
 \]
-where $\{t\}$ is the fractional part; the integral converges for
-$\operatorname{Re}s>0$ and is holomorphic there.  The first term has the
-required pole, and the value of the residue follows.
+For $t\in[n,n+1]$,
+\[
+  |n^{-s}-t^{-s}|=\Bigl|\int_n^t s\,u^{-s-1}\,\dd u\Bigr|
+  \le|s|\,n^{-\operatorname{Re}s-1},
+\]
+so on every compact subset of $\{\operatorname{Re}s>0\}$ (where
+$\operatorname{Re}s\ge\sigma_0>0$) the series is dominated by the
+convergent series $\sum_n|s|\,n^{-\sigma_0-1}$.  Hence it defines a
+holomorphic function $H$ on $\{\operatorname{Re}s>0\}$ with
+$\zeta=H+1/(s-1)$ there.  In particular
+$(s-1)\zeta(s)=1+(s-1)H(s)\to1$.
 \end{proof}
 
 \begin{theorem}[Hadamard--de la Vall\'ee Poussin, 1896]\label{thm:nonvanishing}
-$\zeta(s)\ne0$ for $\operatorname{Re}s=1$.
+$\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s=1$ and $s\ne1$.
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-Suppose $\zeta(1+it)=0$ with $t\ne0$.  For $\sigma>1$ the Euler product
-gives, taking logarithms,
+\begin{proof}
+For $\sigma>1$ the Euler product (Theorem~\ref{thm:euler-product})
+gives
 \[
-  \log|\zeta(\sigma+iu)|
-  =-\sum_p\sum_{k\ge1}\frac{\cos(ku\log p)}{k\,p^{k\sigma}}
-  \qquad(u\in\R).
+  \log\zeta(s)=-\sum_p\log(1-p^{-s})
+  =\sum_p\sum_{k\ge1}\frac{p^{-ks}}{k},
 \]
-The elementary inequality $3+4\cos\varphi+\cos2\varphi=2(1+\cos\varphi)^2
-\ge0$ combined with the displayed formula at $u=0,t,2t$ gives
+convergent absolutely (as $\sum_p\sum_k p^{-k\sigma}/k\le
+\sum_n n^{-\sigma}<\infty$).  Taking real parts with $s=\sigma+it$,
 \[
-  |\zeta(\sigma)|^3\,|\zeta(\sigma+it)|^4\,|\zeta(\sigma+2it)|\ \ge\ 1
-  \qquad(\sigma>1).
+  \log|\zeta(\sigma+it)|
+  =\sum_p\sum_{k\ge1}\frac{\cos(kt\log p)}{k\,p^{k\sigma}} .
+  \tag{3.1}
 \]
-As $\sigma\to1^+$ the left side tends to $0$: the first factor grows at
-most like $|\sigma-1|^{-3}$, the second one vanishes like
-$(\sigma-1)^4$ by the assumed zero, and the third factor is bounded
-(by Theorem~\ref{thm:continuation}, as $1+2it\ne1$).  This contradicts
-the inequality.
+
+\emph{The inequality.}  For every real $\theta$,
+\[
+  3+4\cos\theta+\cos2\theta=2(1+\cos\theta)^2\ge0 .
+\]
+Multiply (3.1) at $0$, $t$ and $2t$ by $3$, $4$ and $1$ and add: the
+left side is
+\[
+  \log\bigl(|\zeta(\sigma)|^3\,|\zeta(\sigma+it)|^4\,
+  |\zeta(\sigma+2it)|\bigr),
+\]
+and the right side is a sum of terms
+$(3+4\cos\theta+\cos2\theta)/(k p^{k\sigma})\ge0$ with
+$\theta=kt\log p$.  Therefore
+\[
+  |\zeta(\sigma)|^3\,|\zeta(\sigma+it)|^4\,|\zeta(\sigma+2it)|\ \ge\
+  1\qquad(\sigma>1).
+  \tag{3.2}
+\]
+
+\emph{No zeros on the line.}  Suppose that $\zeta(1+it_0)=0$ for some
+$t_0\ne0$.  By Theorem~\ref{thm:continuation} $|\zeta(\sigma)|\le
+C/\sigma-1)$ near $1$, and by holomorphy at $1+it_0$ with
+$\zeta(1+it_0)=0$ there is $C'$ with $|\zeta(\sigma+it_0)|\le
+C'(\sigma-1)$.  Also $\zeta$ is bounded on a neighbourhood of
+$1+2it_0\ne1$.  Hence for $\sigma\to1^+$ the left side of (3.2) is
+\[
+  O(\sigma-1)^{-3}\cdot O(\sigma-1)^4\cdot O(1)=O(\sigma-1)\to0,
+\]
+contradicting (3.2).  So $\zeta(1+it)\ne0$ for $t\ne0$; the point
+$s=1$ is a pole, not a zero.
 \end{proof}
 
 \begin{corollary}\label{cor:log-deriv}
 The function $s\mapsto-\zeta'(s)/\zeta(s)$ is holomorphic on an open
-set containing the line $\operatorname{Re}s=1$: $\zeta$ is holomorphic
-and non-zero there, and has only a simple pole at $s=1$.
+set containing $\{\operatorname{Re}s\ge1\}\setminus\{1\}$, and near
+$s=1$
+\[
+  -\frac{\zeta'(s)}{\zeta(s)}=\frac1{s-1}+h(s)
+\]
+with $h$ holomorphic.
 \end{corollary}
+
+\begin{proof}
+$\zeta$ is holomorphic and non-vanishing on a neighbourhood of
+$\{\operatorname{Re}s\ge1\}\setminus\{1\}$ by
+Theorems~\ref{thm:continuation} and~\ref{thm:nonvanishing}, so
+$\zeta'/\zeta$ is holomorphic there.  At $s=1$ write
+$\zeta(s)=\frac{1+(s-1)H(s)}{s-1}$ with $H$ holomorphic; then
+\[
+  \frac{\zeta'(s)}{\zeta(s)}
+  =-\frac1{s-1}+\frac{H(s)+(s-1)H'(s)}{1+(s-1)H(s)},
+\]
+so $-\zeta'/\zeta(s)=\frac1{s-1}+h(s)$ with $h$ holomorphic near $1$.
+\end{proof}
 
 Lean: \texttt{PNT/Zeta.lean}.  The Dirichlet series representation is
 \leanref{PNTNotes.S3.zeta_eq_tsum}, the pole with residue one is
 \leanref{PNTNotes.S3.residue_one}, the Euler product is the general
-\leanref{PNTNotes.S3.euler_product}, and holomorphy away from the pole
-is \leanref{PNTNotes.S3.diffAt_zeta}.  The non-vanishing on
-$\operatorname{Re}s=1$ (Theorem~\ref{thm:nonvanishing}) is not in
-Mathlib; it is the analytic input of the Prime Number Theorem and is
-stated in the notes only.
+\leanref{PNTNotes.S3.euler_product}, holomorphy away from the pole is
+\leanref{PNTNotes.S3.diffAt_zeta}, and the non-vanishing on the line
+is \leanref{PNTNotes.S3.zeta_ne_zero_of_one_le_re} and, in the
+notation of Theorem~\ref{thm:nonvanishing},
+\leanref{PNTNotes.S3.zeta_one_add_mul_I_ne_zero}.

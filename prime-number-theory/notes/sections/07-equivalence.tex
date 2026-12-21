@@ -1,0 +1,101 @@
+\section{The equivalence with the non-vanishing of $\zeta$ on
+$\operatorname{Re}s=1$}\label{sec:7}
+
+\begin{theorem}[Equivalence]\label{thm:equivalence}
+The following two assertions are equivalent:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item[(PNT)] $\pi(x)\sim x/\log x$ as $x\to\infty$;
+  \item[(NZ)] $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s=1$
+        and $s\ne1$.
+\end{enumerate}
+\end{theorem}
+
+Section~\ref{sec:3} proved (NZ) outright
+(Theorem~\ref{thm:nonvanishing}) and Section~\ref{sec:6} proved (PNT)
+from it.  In this section we prove the other direction, (PNT)
+$\Rightarrow$ (NZ), and then explain the shape of the general theorem
+behind the equivalence.
+
+\begin{theorem}[(PNT) implies (NZ)]\label{thm:pnt-implies-nz}
+Assume that $\psi(x)\sim x$ as $x\to\infty$.  Then $\zeta(s)\ne0$ for
+every $s$ with $\operatorname{Re}s=1$, $s\ne1$.
+\end{theorem}
+
+\begin{proof}
+Write $\psi(x)=x+r(x)$ with $r(x)=o(x)$ (by
+Proposition~\ref{prop:equivalences}).  By Theorem~\ref{thm:mellin},
+for $\operatorname{Re}s>1$,
+\[
+  -\frac{\zeta'(s)}{\zeta(s)}
+  =s\int_1^\infty\psi(x)\,x^{-s-1}\,\dd x
+  =\frac{s}{s-1}+s\int_1^\infty r(x)\,x^{-s-1}\,\dd x .
+  \tag{7.1}
+\]
+
+\emph{Step 1: the integral extends to $\operatorname{Re}s>0$.}  Put
+$R(X)=\int_1^Xr(t)\,\dd t$.  Since $r(t)=o(t)$ we have
+$R(X)=o(X^2)$ as $X\to\infty$.  Integration by parts gives, for
+$\operatorname{Re}s>0$,
+\[
+  \int_1^X r(x)\,x^{-s-1}\,\dd x
+  =R(X)X^{-s-1}-R(1)+(s+1)\int_1^X R(x)\,x^{-s-2}\,\dd x .
+\]
+As $X\to\infty$ the boundary term $R(X)X^{-s-1}=o(X^{1-\operatorname{Re}s})$
+tends to $0$ because $\operatorname{Re}s>0$, and the remaining
+integral converges absolutely: for every $\varepsilon>0$ there is
+$C_\varepsilon$ with $|R(x)|\le C_\varepsilon+\varepsilon x^2$, and
+$\int_1^\infty x^{-\operatorname{Re}s}\,\dd x<\infty$ for
+$\operatorname{Re}s>0$.  Hence
+\[
+  G(s):=\int_1^\infty r(x)\,x^{-s-1}\,\dd x
+\]
+is defined for $\operatorname{Re}s>0$; it is holomorphic there because
+the integrand is holomorphic in $s$ and the convergence is locally
+uniform (dominated by $|r(x)|x^{-\sigma-1}$ with a locally bounded
+majorant on the line $\operatorname{Re}s=\sigma>0$, using the
+integration-by-parts bound above).
+
+\emph{Step 2: no poles on the line.}  By (7.1),
+\[
+  -\frac{\zeta'(s)}{\zeta(s)}=\frac{s}{s-1}+s\,G(s),
+  \qquad\operatorname{Re}s>1,
+\]
+and both sides extend holomorphically to $\{\operatorname{Re}s>0\}$
+minus $s=1$: the right-hand side is meromorphic on
+$\{\operatorname{Re}s>0\}$ with the only pole at $s=1$.  A zero
+$1+it\ne1$ of $\zeta$ would make $-\zeta'/\zeta$ have a pole at
+$1+it$ (of residue the multiplicity of the zero), which is impossible.
+Hence (NZ) holds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equivalence}]
+(2)$\Rightarrow$(1) is the proof of Theorem~\ref{thm:pnt} in
+Section~\ref{sec:6}: the only analytic input used there is that
+$-\zeta'/\zeta$ is holomorphic near $\{\operatorname{Re}s=1\}\setminus
+\{1\}$, which is precisely (NZ) together with the continuation and the
+pole at $1$ (Corollary~\ref{cor:log-deriv}).  (1)$\Rightarrow$(2) is
+Theorem~\ref{thm:pnt-implies-nz}.
+\end{proof}
+
+\begin{remark}[The Tauberian form of the equivalence]\label{rem:taub}
+Theorem~\ref{thm:pnt-implies-nz} is a special case of a general
+principle: if a Dirichlet series $D(s)=\sum a_nn^{-s}$ with $a_n\ge0$
+extends holomorphically to a neighbourhood of the line
+$\operatorname{Re}s=1$ except for a simple pole at $s=1$ with residue
+$A$, then $\sum_{n\le x}a_n\sim Ax$.  This is the
+\emph{Ikehara--Wiener theorem} (1931).  For $a_n=\Lambda(n)$,
+$D=-\zeta'/\zeta$ and the residue is $1$, so Ikehara--Wiener gives
+$\psi(x)\sim x$ directly from (NZ); Newman's theorem is the
+elementary contour-integral proof of the same fact for this particular
+$D$.
+\end{remark}
+
+\begin{remark}[Asymmetry of the two directions]\label{rem:asymmetry}
+Direction (PNT)$\Rightarrow$(NZ) is elementary: it only uses partial
+summation (integration by parts), and shows that the asymptotic
+formula forces the analytic continuation of $-\zeta'/\zeta$ across
+$\operatorname{Re}s=1$.  Direction (NZ)$\Rightarrow$(PNT) is the hard
+one: it needs a Tauberian argument (Newman's contour integral, or
+Ikehara--Wiener), because a holomorphic extension across a line does
+not in general force any asymptotic behaviour of the coefficients.
+\end{remark}

@@ -1,4 +1,5 @@
 import Mathlib.NumberTheory.LSeries.RiemannZeta
+import Mathlib.NumberTheory.LSeries.ZetaZeros
 import Mathlib.NumberTheory.EulerProduct.Basic
 
 /-!
@@ -37,5 +38,18 @@ theorem euler_product {F : Type*} [NormedField F] [CompleteSpace F]
 theorem diffAt_zeta {s : ℂ} (hs : s ≠ 1) :
     DifferentiableAt ℂ riemannZeta s :=
   _root_.differentiableAt_riemannZeta hs
+
+/-- `ζ(s) ≠ 0` whenever `Re s ≥ 1`: in particular `ζ` has no zeros on the
+line `Re s = 1` (Hadamard--de la Vallée Poussin). -/
+theorem zeta_ne_zero_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) :
+    riemannZeta s ≠ 0 :=
+  riemannZeta_ne_zero_of_one_le_re hs
+
+/-- The same statement on the line `Re s = 1`, in the notation of the
+notes: `ζ(1 + i t) ≠ 0` for every real `t`. -/
+theorem zeta_one_add_mul_I_ne_zero (t : ℝ) :
+    riemannZeta (1 + t * Complex.I) ≠ 0 := by
+  apply riemannZeta_ne_zero_of_one_le_re
+  simp
 
 end PNTNotes.S3
